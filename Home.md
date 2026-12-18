@@ -1,62 +1,285 @@
-Welcome to the Complete-Node-JS-Notes wiki!
-# Node.js Complete Notes – Beginner to Advanced
-### With Express.js, MongoDB, Authentication, Projects and Interview Questions
+# Complete Backend Development Handbook
+## Node.js + Express.js + MongoDB + Mongoose
+### Beginner to Advanced | Theory, Diagrams, Examples, Projects and Interview Preparation
 
-**Purpose:** Practical reference handbook for learning, revision and interviews. Examples use modern JavaScript. Verify version-specific details in official documentation.
+**Purpose:** A detailed learning and revision handbook for MERN-stack backend development.  
+**Approach:** Understand the concept first, then study how it works, see a diagram, read an example, and practise it.  
+**Audience:** Beginner to job-ready junior backend developer.
 
-## Contents
-1. Node.js Fundamentals
-2. Architecture and Internals
-3. Modules
-4. NPM and Package Management
-5. Core Modules
-6. File System
-7. Asynchronous JavaScript
-8. Events and Event Loop
-9. Buffers and Streams
-10. HTTP Module
-11. Express.js
-12. Routing and Middleware
-13. REST APIs and CRUD
-14. MongoDB and Mongoose
-15. Authentication and Authorization
-16. Validation, Errors and Security
-17. Testing and Debugging
-18. Deployment
-19. Advanced Node.js
-20. Projects
-21. Interview Questions
-22. Quick Revision
+> This handbook is designed to explain concepts, not just list code snippets. Examples use modern JavaScript and ES modules. Library APIs and defaults can change, so check official documentation for the version you install.
 
 ---
 
-# 1. Node.js Fundamentals
+# How to Study This Handbook
 
-### What is Node.js?
-**Definition:** JavaScript runtime built on Google's V8 engine.
+For every topic, follow this order:
 
-Node.js executes JavaScript outside the browser. It is used for APIs, servers, command-line tools, automation and real-time applications.
+1. Read the definition.
+2. Understand the detailed theory and why the concept exists.
+3. Trace the diagram or request flow.
+4. Run the example yourself.
+5. Change the example and observe the result.
+6. Answer the interview questions without looking.
+7. Build the related feature in a project.
 
-**Interview answer:** Node.js is an open-source, cross-platform JavaScript runtime that uses the V8 engine to execute JavaScript outside the browser.
+**Important:** Do not just copy code. Type it, run it, break it intentionally, debug it and explain it in your own words.
 
-### Is Node.js a programming language?
-No. JavaScript is the language; Node.js is the runtime.
+---
 
-### Why use Node.js?
-- Same language across frontend and backend.
-- Asynchronous, event-driven I/O.
-- Large NPM ecosystem.
-- Useful for APIs, streaming and real-time apps.
+# Table of Contents
 
-### When is Node.js not ideal?
-CPU-heavy synchronous work can block the event loop. Use worker threads, background jobs or a separate service for heavy computation.
+1. Backend and Web Fundamentals
+2. Node.js Introduction
+3. Node.js Architecture and Internals
+4. JavaScript Concepts Required for Node.js
+5. Modules and Project Structure
+6. NPM, package.json and Dependency Management
+7. Node.js Core Modules
+8. File System and File Handling
+9. Asynchronous Programming
+10. Event Loop, Events and Timers
+11. Buffers and Streams
+12. HTTP and Web Server Fundamentals
+13. Express.js Introduction and Setup
+14. Express Routing and Request/Response
+15. Middleware in Express
+16. REST API Design and CRUD
+17. MongoDB Fundamentals
+18. MongoDB CRUD and Query Operators
+19. Mongoose: Schema, Model and Validation
+20. MongoDB Relationships, Populate and Aggregation
+21. Authentication and Authorization
+22. Security for Node.js APIs
+23. Error Handling, Logging and Configuration
+24. Testing and Debugging
+25. Deployment and Production
+26. Advanced Node.js and Backend Concepts
+27. Complete Backend Project Architecture
+28. Practical Projects
+29. Interview Questions and Answers
+30. Final Revision Checklist
+31. Official Documentation
 
-### Install and verify
+---
+
+# 1. Backend and Web Fundamentals
+
+## 1.1 What is frontend development?
+
+**Definition:** The part of an application users see and interact with.
+
+Frontend includes pages, buttons, forms, navigation, layouts and user interactions. Common technologies are HTML, CSS and JavaScript. React is a frontend library.
+
+## 1.2 What is backend development?
+
+**Definition:** The server-side part that handles application logic and data.
+
+The backend receives requests, validates information, checks permissions, communicates with databases or external services, and sends responses.
+
+### Example: Login process
+
+A user enters an email and password in a React application. The frontend sends those details to a backend API. The backend checks the user record and verifies the password. If valid, it creates a session or token and sends a response.
+
+## 1.3 What is a client-server architecture?
+
+**Definition:** A system where a client requests services from a server.
+
+```text
++-------------+       HTTP Request       +-------------+
+|   Client    | ------------------------> |   Server    |
+| React / Web |                            | Node.js API |
+|             | <------------------------ |             |
++-------------+       HTTP Response      +-------------+
+                                               |
+                                               | Database query
+                                               v
+                                         +-----------+
+                                         | Database  |
+                                         | MongoDB   |
+                                         +-----------+
+```
+
+- Client: sends requests and displays responses.
+- Server: processes requests and applies business rules.
+- Database: stores persistent application data.
+
+## 1.4 What is an API?
+
+**Definition:** A defined way for software systems to communicate.
+
+An API specifies what requests a system accepts and what responses it returns. A frontend can call backend APIs to read or modify application data.
+
+## 1.5 What is an endpoint?
+
+**Definition:** A specific API URL that handles a request.
+
+Example: `GET /api/users` is an endpoint used to retrieve users.
+
+## 1.6 What is HTTP?
+
+**Definition:** Protocol used for web communication.
+
+HTTP defines how clients and servers exchange requests and responses. HTTPS is HTTP protected by TLS encryption.
+
+## 1.7 Request-response cycle
+
+```text
+Client
+  |
+  | 1. Request: method + URL + headers + body
+  v
+Backend Server
+  |
+  | 2. Route matches request
+  v
+Middleware
+  |
+  | 3. Validate / authenticate / process
+  v
+Controller / Business Logic
+  |
+  | 4. Read or write data
+  v
+Database
+  |
+  | 5. Return result
+  v
+Backend Server
+  |
+  | 6. HTTP response: status + headers + body
+  v
+Client
+```
+
+## 1.8 HTTP methods
+
+| Method | Purpose | Example |
+|---|---|---|
+| GET | Read a resource | Get all products |
+| POST | Create or submit | Register a user |
+| PUT | Replace a resource | Replace profile data |
+| PATCH | Partially update | Change username |
+| DELETE | Remove a resource | Delete a product |
+
+## 1.9 HTTP status codes
+
+| Status | Meaning | Typical use |
+|---|---|---|
+| 200 | OK | Successful request |
+| 201 | Created | Resource created |
+| 204 | No Content | Successful response without body |
+| 400 | Bad Request | Invalid request data |
+| 401 | Unauthorized | Authentication required or invalid |
+| 403 | Forbidden | Authenticated but not permitted |
+| 404 | Not Found | Resource or route missing |
+| 409 | Conflict | Duplicate or conflicting state |
+| 422 | Unprocessable Content | Valid syntax, invalid meaning |
+| 429 | Too Many Requests | Rate limit exceeded |
+| 500 | Internal Server Error | Unexpected server failure |
+| 503 | Service Unavailable | Service temporarily unavailable |
+
+## 1.10 JSON
+
+**Definition:** Text format for exchanging structured data.
+
+Example:
+
+```json
+{
+  "name": "Aryan",
+  "role": "Developer",
+  "skills": ["JavaScript", "Node.js", "React"]
+}
+```
+
+JSON supports objects, arrays, strings, numbers, booleans and null. It does not support functions or `undefined`.
+
+## 1.11 What is a database?
+
+**Definition:** Organized system for storing and retrieving data.
+
+A database allows an application to keep data after the server restarts. Examples include MongoDB, PostgreSQL and MySQL.
+
+## 1.12 SQL vs NoSQL
+
+| SQL databases | NoSQL databases |
+|---|---|
+| Commonly relational | Several data models |
+| Tables and rows | Documents, key-value, graph, etc. |
+| Often use SQL | Query methods depend on database |
+| Examples: PostgreSQL, MySQL | Example: MongoDB |
+
+**Quick revision**
+- Frontend handles user interaction.
+- Backend handles server-side logic.
+- API allows systems to communicate.
+- HTTP defines request-response communication.
+- Database stores persistent data.
+
+---
+
+# 2. Node.js Introduction
+
+## 2.1 What is Node.js?
+
+**Definition:** A JavaScript runtime built on Google's V8 engine.
+
+Node.js allows JavaScript to run outside a web browser. Developers use it to create web servers, REST APIs, command-line applications, automation tools and real-time services.
+
+### Why was Node.js useful?
+
+Before Node.js became popular, JavaScript mainly ran in browsers. Node.js made it possible to use JavaScript for server-side development too.
+
+## 2.2 Is Node.js a programming language?
+
+No. JavaScript is the programming language. Node.js is the runtime environment that executes JavaScript outside the browser.
+
+## 2.3 Main features of Node.js
+
+### Asynchronous
+Node.js can start an I/O operation and continue other work while waiting for its result.
+
+### Event-driven
+Applications can react to events such as requests, completed operations and custom events.
+
+### Non-blocking I/O
+Asynchronous I/O allows the JavaScript thread to avoid waiting synchronously for many operations.
+
+### Cross-platform
+Node.js runs on operating systems such as Windows, macOS and Linux.
+
+### NPM ecosystem
+Developers can install reusable libraries and tools through NPM.
+
+## 2.4 Where is Node.js used?
+
+- REST API development
+- Backend services for React applications
+- Chat and notification systems
+- Streaming services
+- Command-line tools
+- Automation scripts
+- Microservices
+- Real-time collaboration applications
+
+## 2.5 When should Node.js not be used alone?
+
+CPU-heavy work such as complex image processing, large scientific calculations or intensive video encoding can block the event loop if performed synchronously. Use worker threads, queues, native tools or separate compute services.
+
+## 2.6 Install Node.js
+
+Download an LTS version from the official website: https://nodejs.org/
+
+Check installation:
 
 ```bash
 node -v
 npm -v
 ```
+
+The first command prints the Node.js version; the second prints the NPM version.
+
+## 2.7 Run the first Node.js program
 
 Create `app.js`:
 
@@ -64,117 +287,303 @@ Create `app.js`:
 console.log("Hello from Node.js");
 ```
 
-Run it:
+Run:
 
 ```bash
 node app.js
 ```
 
-### REPL
-**Definition:** Interactive JavaScript command environment.
+## 2.8 REPL
 
-Start with `node`; exit with `.exit`.
+**Definition:** Interactive environment for executing JavaScript.
 
-### Node.js vs Browser JavaScript
+REPL stands for Read-Eval-Print Loop. Start it by typing `node` in the terminal. You can test expressions without creating a file.
 
-| Node.js | Browser |
+## 2.9 Node.js vs browser JavaScript
+
+| Node.js | Browser JavaScript |
 |---|---|
-| Runs outside browser | Runs in browser |
-| File-system APIs available | Local file access is restricted |
-| Uses `process` | Uses browser APIs such as `window` |
-| Builds servers and tools | Builds browser interfaces |
+| Runs outside browser | Runs inside browser |
+| Has Node core modules | Has browser APIs |
+| Can create HTTP servers | Can access DOM |
+| Uses `process` | Commonly uses `window` |
+| Used for backend and tools | Used for browser interactions |
 
-**Quick revision:** Node.js is a runtime, V8 executes JavaScript, and Node is especially useful for I/O-heavy applications.
+**Interview answer:** Node.js is an open-source, cross-platform JavaScript runtime based on V8. It is commonly used to build scalable network applications using an event-driven, non-blocking I/O model.
 
 ---
 
-# 2. Architecture and Internals
+# 3. Node.js Architecture and Internals
 
-### V8
-**Definition:** Google's JavaScript execution engine.
+## 3.1 What is V8?
 
-V8 compiles and executes JavaScript.
+**Definition:** Google's engine for executing JavaScript.
 
-### libuv
-**Definition:** Library supporting asynchronous I/O.
+V8 parses JavaScript, compiles it and executes the resulting machine code. Node.js embeds V8 so JavaScript can run outside a browser.
 
-libuv provides the event loop and a worker pool for selected operations.
+## 3.2 What is libuv?
 
-### Event-driven architecture
-**Definition:** Program flow responds to events.
+**Definition:** Library that supports Node.js asynchronous I/O.
 
-### Non-blocking I/O
-**Definition:** I/O can proceed without waiting synchronously.
+libuv provides the event loop and a worker pool for selected operations. It helps Node.js work with operating-system I/O and background tasks.
 
-Node.js can start an I/O operation and handle other work while it is pending.
+## 3.3 What is the event-driven architecture?
 
-### Is Node.js single-threaded?
-JavaScript callbacks generally execute on one main event-loop thread per isolate. Node.js also uses operating-system asynchronous I/O and worker threads for selected tasks.
+**Definition:** Architecture where program behavior responds to events.
 
-### Thread pool
-libuv uses background workers for selected operations such as some file-system, DNS and cryptographic tasks. It does not run every request on a separate thread.
+For example, a server receives an HTTP request. A callback handles it. When an asynchronous database operation completes, its result is made available to the application.
 
-### Blocking vs non-blocking
+## 3.4 What is non-blocking I/O?
+
+**Definition:** I/O that does not synchronously stop JavaScript execution while waiting.
+
+Example: when Node.js starts reading a file asynchronously, it can continue running other JavaScript. When the read completes, a callback or Promise continuation handles the result.
+
+## 3.5 Is Node.js single-threaded?
+
+The main JavaScript execution in a Node.js isolate generally runs on one event-loop thread. However, Node.js is not limited to one thread for all work. The operating system, libuv worker pool and worker threads can perform work elsewhere.
+
+## 3.6 What is the libuv thread pool?
+
+Some operations use a background worker pool, including selected file-system, DNS and cryptographic operations. The exact behavior depends on the API and operating system.
+
+Do not say that every asynchronous operation uses the thread pool. Network I/O commonly relies on operating-system facilities instead.
+
+## 3.7 Node.js architecture diagram
+
+```text
+                 Node.js Application
+                         |
+                         v
+                JavaScript Call Stack
+                         |
+                         v
+                   Node.js Bindings
+                         |
+                         v
+                       libuv
+                 /       |       \
+                /        |        \
+          Event Loop   Worker   OS Async I/O
+                       Pool
+                \        |        /
+                 \       |       /
+                  Completed Work
+                         |
+                         v
+                Callback / Promise
+                         |
+                         v
+                JavaScript Call Stack
+```
+
+This is a simplified learning diagram. Actual execution depends on the API and operating system.
+
+## 3.8 Blocking vs non-blocking code
 
 ```js
 import fs from "node:fs";
 
-// Blocking
-const text = fs.readFileSync("notes.txt", "utf8");
+// Synchronous: blocks until the file read finishes.
+const data = fs.readFileSync("notes.txt", "utf8");
+console.log(data);
 
-// Non-blocking
-fs.readFile("notes.txt", "utf8", (err, data) => {
-  if (err) return console.error(err);
-  console.log(data);
+// Asynchronous: other JavaScript can run while I/O is pending.
+fs.readFile("notes.txt", "utf8", (error, result) => {
+  if (error) return console.error(error);
+  console.log(result);
 });
+
+console.log("This may print before the async read completes");
 ```
 
-### Concurrency vs parallelism
-- Concurrency: tasks make progress over overlapping periods.
-- Parallelism: tasks execute at the same instant on separate processing resources.
+## 3.9 Concurrency vs parallelism
 
-**Quick revision:** V8 executes JavaScript; libuv supports asynchronous I/O; long synchronous work blocks the event loop.
+- Concurrency: several tasks make progress during overlapping time periods.
+- Parallelism: tasks execute at the same time on separate processing resources.
+
+## 3.10 Why is Node.js good for I/O-heavy applications?
+
+A server often waits for database queries, file reads or network responses. Non-blocking I/O lets the JavaScript thread handle other work during these waits. This can support many concurrent connections efficiently.
+
+## 3.11 Why can CPU-heavy code be a problem?
+
+A long synchronous calculation prevents the event loop from processing other callbacks. Requests may become slow even if the server has available network capacity.
+
+**Interview answer:** Node.js uses V8 to execute JavaScript and libuv to support its event loop and asynchronous I/O. Its event-driven, non-blocking model is useful for I/O-heavy applications, but CPU-heavy synchronous work can block the event loop.
 
 ---
 
-# 3. Modules: CommonJS and ES Modules
+# 4. JavaScript Concepts Required for Node.js
 
-### Module
-**Definition:** Reusable, separate unit of code.
+## 4.1 Variables: let, const and var
 
-### CommonJS
+- `const`: binding cannot be reassigned.
+- `let`: block-scoped variable that can be reassigned.
+- `var`: function-scoped and has older hoisting behavior.
+
+Prefer `const` by default and `let` when reassignment is needed.
+
+## 4.2 Functions
+
+A function is a reusable block of code.
 
 ```js
-// math.cjs
 function add(a, b) {
   return a + b;
 }
-module.exports = { add };
 
-// app.cjs
-const { add } = require("./math.cjs");
-console.log(add(2, 3));
+const multiply = (a, b) => a * b;
 ```
 
-### ES Modules
+## 4.3 Objects and arrays
+
+Objects store named properties. Arrays store ordered collections.
 
 ```js
-// math.js
-export function add(a, b) {
+const user = { name: "Aryan", role: "Developer" };
+const skills = ["JavaScript", "Node.js", "MongoDB"];
+```
+
+## 4.4 Destructuring
+
+**Definition:** Extracting values from arrays or objects.
+
+```js
+const { name, role } = user;
+const [firstSkill, secondSkill] = skills;
+```
+
+## 4.5 Spread operator
+
+**Definition:** Expands iterable values or object properties.
+
+```js
+const updatedUser = { ...user, role: "Backend Developer" };
+const allSkills = [...skills, "Express"];
+```
+
+## 4.6 Rest parameters
+
+**Definition:** Collects remaining arguments into an array.
+
+```js
+function total(...numbers) {
+  return numbers.reduce((sum, number) => sum + number, 0);
+}
+```
+
+## 4.7 Array methods
+
+- `map()`: creates a transformed array.
+- `filter()`: keeps matching items.
+- `find()`: returns the first matching item.
+- `reduce()`: combines values into one result.
+- `some()`: checks whether any item matches.
+- `every()`: checks whether all items match.
+
+## 4.8 Callback functions
+
+A callback is a function passed to another function to be called later or during an operation.
+
+## 4.9 Scope
+
+**Definition:** Where a variable can be accessed.
+
+Common scopes include global, function and block scope.
+
+## 4.10 Closure
+
+**Definition:** Function retaining access to its outer lexical scope.
+
+Closures are useful for private state, callbacks and function factories.
+
+```js
+function createCounter() {
+  let count = 0;
+
+  return function increment() {
+    count += 1;
+    return count;
+  };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+```
+
+## 4.11 `this`
+
+`this` depends on how a function is called. In an object method, it often refers to the object before the dot. Arrow functions do not create their own `this`; they capture it from the surrounding scope.
+
+## 4.12 Error handling
+
+JavaScript errors can be thrown and caught using `try/catch`. Promise rejections should also be handled.
+
+```js
+try {
+  JSON.parse("{invalid}");
+} catch (error) {
+  console.error(error.message);
+}
+```
+
+**Quick revision:** Strong JavaScript fundamentals make Node.js, Express middleware and asynchronous code easier to understand.
+
+---
+
+# 5. Modules and Project Structure
+
+## 5.1 What is a module?
+
+**Definition:** Reusable, independent unit of code.
+
+Modules divide an application into smaller files. This improves organization, testing and reuse.
+
+## 5.2 CommonJS
+
+CommonJS uses `require()` to import and `module.exports` to export.
+
+```js
+// calculator.cjs
+function add(a, b) {
   return a + b;
 }
 
-// app.js
-import { add } from "./math.js";
-console.log(add(2, 3));
+module.exports = { add };
 ```
 
-Configure `"type": "module"` in `package.json`, or use `.mjs` files.
+```js
+// app.cjs
+const { add } = require("./calculator.cjs");
+console.log(add(10, 20));
+```
 
-### Default and named exports
+## 5.3 ES Modules
+
+ES Modules use `import` and `export`.
+
+```js
+// calculator.js
+export function add(a, b) {
+  return a + b;
+}
+```
+
+```js
+// app.js
+import { add } from "./calculator.js";
+console.log(add(10, 20));
+```
+
+Set `"type": "module"` in `package.json`, or use `.mjs` files.
+
+## 5.4 Named and default exports
 
 ```js
 export const appName = "Task API";
+
 export default function greet(name) {
   return `Hello ${name}`;
 }
@@ -184,103 +593,189 @@ export default function greet(name) {
 import greet, { appName } from "./module.js";
 ```
 
-### CommonJS vs ESM
+## 5.5 CommonJS vs ES Modules
 
-| CommonJS | ESM |
+| CommonJS | ES Modules |
 |---|---|
 | `require()` | `import` |
 | `module.exports` | `export` |
-| Common in older Node projects | Standard JavaScript module system |
+| Common in older Node apps | Standard JavaScript module system |
+| Loads through CommonJS rules | Static module structure |
 
-### `__dirname` in ESM
+## 5.6 What is a project structure?
 
-```js
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+**Definition:** Organized arrangement of application files.
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+A clean structure separates configuration, routes, controllers, models, middleware and services.
+
+```text
+backend/
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   └── server.js
+├── tests/
+├── .env
+├── .gitignore
+└── package.json
 ```
 
-**Quick revision:** CommonJS uses `require` and `module.exports`; ESM uses `import` and `export`.
+### Purpose of folders
+
+| Folder | Responsibility |
+|---|---|
+| config | Database and app configuration |
+| controllers | Handle request and response |
+| middleware | Shared request-processing functions |
+| models | Database schemas and models |
+| routes | Endpoint definitions |
+| services | Business logic |
+| utils | Reusable helper functions |
+| tests | Automated tests |
+
+## 5.7 Separation of concerns
+
+**Definition:** Each module has a focused responsibility.
+
+For example, a route defines the endpoint, a controller handles HTTP details, a service contains business rules, and a model communicates with the database.
+
+**Quick revision:** CommonJS uses `require`; ESM uses `import`; a modular structure makes code easier to maintain.
 
 ---
 
-# 4. NPM and Package Management
+# 6. NPM, package.json and Dependency Management
 
-### NPM
-**Definition:** Node.js package manager and registry.
+## 6.1 What is NPM?
+
+**Definition:** Package manager and registry for JavaScript packages.
+
+NPM installs packages, manages versions, runs scripts and helps developers share reusable code.
+
+## 6.2 Initialize a project
 
 ```bash
+npm init
 npm init -y
-npm install express
-npm install --save-dev nodemon
-npm uninstall express
-npm install -g nodemon
-npx nodemon app.js
 ```
 
-### package.json
+This creates `package.json`.
+
+## 6.3 Install dependencies
+
+```bash
+npm install express
+npm install mongoose
+npm install dotenv
+```
+
+## 6.4 Development dependencies
+
+```bash
+npm install --save-dev nodemon
+```
+
+Development dependencies are primarily tools used during development, testing or building.
+
+## 6.5 package.json
+
 **Definition:** Project metadata and dependency manifest.
 
 ```json
 {
-  "name": "node-api",
+  "name": "backend-api",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
   }
 }
 ```
 
-### package-lock.json
-Records the resolved dependency tree to support repeatable installs. Commit it for applications.
+Versions are examples; install compatible current versions rather than assuming these are latest.
 
-### Dependencies
-- `dependencies`: packages needed by the application.
-- `devDependencies`: tools mainly needed during development and testing.
+## 6.6 package-lock.json
 
-### Semantic versioning
-`MAJOR.MINOR.PATCH`
-- Major: potentially breaking changes.
+**Definition:** File recording resolved dependency versions.
+
+It helps reproduce dependency installation across machines and CI environments. Commit it for applications.
+
+## 6.7 Semantic versioning
+
+Format: `MAJOR.MINOR.PATCH`
+
+- Major: may include breaking changes.
 - Minor: backward-compatible features.
 - Patch: backward-compatible fixes.
 
-### Useful commands
+## 6.8 Useful NPM commands
 
 ```bash
 npm install
 npm ci
 npm update
+npm uninstall package-name
 npm list
 npm audit
 npm run dev
 ```
 
-**Quick revision:** `package.json` describes the project; `package-lock.json` records exact dependency resolution; `npm ci` is useful in CI.
+## 6.9 What is npx?
+
+**Definition:** Tool for running package commands.
+
+It can run a package command without requiring a global installation.
+
+## 6.10 What is nodemon?
+
+**Definition:** Development utility that restarts Node after file changes.
+
+Nodemon is for development. Production deployment should use the platform's process management or an appropriate production process manager.
+
+**Quick revision:** `package.json` describes the project; lock file records resolved dependencies; `npm ci` is useful for clean CI installs.
 
 ---
 
-# 5. Core Modules
+# 7. Node.js Core Modules
 
-### Path
-**Definition:** Utilities for working with file paths.
+Core modules are provided by Node.js and do not need separate NPM installation.
+
+## 7.1 Path module
+
+**Definition:** Utilities for working with file-system paths.
 
 ```js
 import path from "node:path";
 
-path.join("public", "images", "logo.png");
-path.resolve("src", "app.js");
-path.basename("/app/data/file.txt");
-path.extname("photo.jpg");
-path.dirname("/app/data/file.txt");
+console.log(path.join("public", "images", "logo.png"));
+console.log(path.resolve("src", "app.js"));
+console.log(path.basename("/app/data/file.txt"));
+console.log(path.dirname("/app/data/file.txt"));
+console.log(path.extname("photo.jpg"));
 ```
 
-### OS
-**Definition:** Operating-system information.
+- `join()`: joins path parts.
+- `resolve()`: creates an absolute path.
+- `basename()`: returns final path segment.
+- `dirname()`: returns directory portion.
+- `extname()`: returns extension.
+
+## 7.2 OS module
+
+**Definition:** Provides operating-system information.
 
 ```js
 import os from "node:os";
@@ -292,88 +787,177 @@ console.log(os.totalmem());
 console.log(os.freemem());
 ```
 
-### URL
-**Definition:** URL parsing and construction.
+## 7.3 URL module
+
+**Definition:** Parses and constructs URLs.
 
 ```js
-const url = new URL("https://example.com/products?id=10");
+const url = new URL("https://example.com/products?id=20");
+
 console.log(url.hostname);
 console.log(url.pathname);
 console.log(url.searchParams.get("id"));
 ```
 
-### Process
-**Definition:** Information about the current Node process.
+## 7.4 Process object
+
+**Definition:** Information and control for the current process.
 
 ```js
 console.log(process.version);
 console.log(process.platform);
 console.log(process.cwd());
-console.log(process.env.PORT);
+console.log(process.env.NODE_ENV);
 ```
 
-### Environment variables
-**Definition:** External application configuration.
+## 7.5 Environment variables
+
+Environment variables hold configuration that can differ between development, testing and production.
 
 ```js
 const port = process.env.PORT || 3000;
 ```
 
-Use `.env` locally with a package such as `dotenv`. Never commit secret environment files.
+Use `.env` locally with `dotenv`, and keep secrets out of Git.
 
-**Quick revision:** `path` handles paths, `os` gives OS details, `url` parses URLs, and `process` exposes process information.
+## 7.6 Crypto module
+
+**Definition:** Built-in cryptographic functionality.
+
+Node's `crypto` module supports hashing, random values, keys and cryptographic operations. For password storage, use a password-hashing algorithm designed for passwords, such as Argon2id or bcrypt, rather than a fast general-purpose hash.
+
+## 7.7 Events module
+
+Provides `EventEmitter`, which lets code register listeners and emit custom events.
+
+**Quick revision:** Learn `path`, `os`, `url`, `process`, `crypto` and `events` because they are commonly used in backend applications.
 
 ---
 
-# 6. File System
+# 8. File System and File Handling
 
-### File System module
-**Definition:** APIs for reading and changing files.
+## 8.1 What is the File System module?
 
-Prefer asynchronous methods in server request handlers.
+**Definition:** Node.js APIs for reading and changing files.
+
+The `node:fs` module supports reading, writing, updating, deleting and watching files and directories.
+
+## 8.2 Synchronous and asynchronous file operations
+
+Synchronous operations block JavaScript until they finish. Asynchronous operations allow the program to continue while I/O is pending.
+
+For servers, asynchronous methods are usually preferred in request-handling paths.
+
+## 8.3 Read a file
 
 ```js
-import {
-  readFile, writeFile, appendFile, unlink, mkdir, readdir, stat
-} from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 
-const content = await readFile("notes.txt", "utf8");
+const data = await readFile("notes.txt", "utf8");
+console.log(data);
+```
+
+## 8.4 Write a file
+
+```js
+import { writeFile } from "node:fs/promises";
+
 await writeFile("notes.txt", "Learning Node.js");
-await appendFile("notes.txt", "\\nNew topic");
-await mkdir("uploads", { recursive: true });
-const files = await readdir(".");
-const info = await stat("notes.txt");
+```
+
+By default, `writeFile` replaces existing content.
+
+## 8.5 Append content
+
+```js
+import { appendFile } from "node:fs/promises";
+
+await appendFile("notes.txt", "\nNew chapter");
+```
+
+## 8.6 Delete a file
+
+```js
+import { unlink } from "node:fs/promises";
+
 await unlink("notes.txt");
 ```
 
-- `readFile`: reads a file.
-- `writeFile`: creates or replaces a file.
-- `appendFile`: adds content.
-- `mkdir`: creates a directory.
-- `readdir`: lists directory entries.
-- `stat`: gets file information.
-- `unlink`: deletes a file.
+## 8.7 Create and read directories
 
-### Sync vs async
-Synchronous file methods block the JavaScript thread. Asynchronous methods let other work continue while I/O is pending.
+```js
+import { mkdir, readdir } from "node:fs/promises";
 
-### Safe file handling
-Validate paths and names, prevent path traversal, limit upload sizes, and do not trust file extensions alone.
+await mkdir("uploads", { recursive: true });
+const files = await readdir("uploads");
+console.log(files);
+```
 
-**Quick revision:** Prefer async file APIs in servers; validate file paths and uploads.
+## 8.8 File information
+
+```js
+import { stat } from "node:fs/promises";
+
+const details = await stat("notes.txt");
+console.log(details.size);
+console.log(details.isFile());
+```
+
+## 8.9 File uploads in backend applications
+
+A server may receive an image or document from a client. A typical upload flow is:
+
+```text
+Client selects file
+       |
+       v
+HTTP multipart request
+       |
+       v
+Upload middleware
+       |
+       v
+Validate size, type and permissions
+       |
+       v
+Store file (disk or object storage)
+       |
+       v
+Save file reference in database
+       |
+       v
+Return response
+```
+
+Never trust a filename or MIME type supplied by the client without validation. Limit file size and restrict allowed file types.
+
+## 8.10 Path traversal
+
+**Definition:** Accessing files outside an intended directory.
+
+For example, untrusted path input containing `../` may attempt to escape an upload folder. Resolve paths against a trusted base directory and verify the final path remains inside that directory.
+
+**Quick revision:** Use asynchronous file operations; validate uploaded files; protect against path traversal.
 
 ---
 
-# 7. Asynchronous JavaScript
+# 9. Asynchronous Programming
 
-### Synchronous
-**Definition:** Executes statements in sequence.
+## 9.1 What is synchronous execution?
 
-### Asynchronous
-**Definition:** Allows work to complete later without blocking the current flow.
+**Definition:** Code runs in sequence and waits for each statement to finish.
 
-### Callback
-**Definition:** Function passed to another function.
+A synchronous operation can block later JavaScript execution until it completes.
+
+## 9.2 What is asynchronous execution?
+
+**Definition:** Work can finish later while other code continues.
+
+This is important for file access, network calls and database operations.
+
+## 9.3 Callback
+
+**Definition:** Function passed to another function for later execution.
 
 ```js
 import { readFile } from "node:fs";
@@ -384,39 +968,50 @@ readFile("notes.txt", "utf8", (error, data) => {
 });
 ```
 
-### Callback hell
-**Definition:** Deeply nested callbacks that are hard to maintain.
+## 9.4 Error-first callback pattern
 
-Use named functions, Promises or async/await to improve readability.
+Many Node.js callback APIs use `(error, result)`. If an error exists, handle it first. Otherwise process the result.
 
-### Promise
-**Definition:** Object representing a future result.
+## 9.5 Callback hell
 
-States: pending, fulfilled, rejected.
+**Definition:** Deeply nested callbacks that are hard to read.
+
+It can make error handling and program flow difficult to follow. Promises and async/await help flatten asynchronous code.
+
+## 9.6 Promise
+
+**Definition:** Object representing an eventual asynchronous result.
+
+Promise states:
+- Pending
+- Fulfilled
+- Rejected
 
 ```js
-const task = new Promise((resolve, reject) => {
+const promise = new Promise((resolve, reject) => {
   const success = true;
-  if (success) resolve("Done");
-  else reject(new Error("Failed"));
+  if (success) resolve("Completed");
+  else reject(new Error("Something failed"));
 });
 
-task.then(console.log).catch(console.error);
+promise
+  .then(result => console.log(result))
+  .catch(error => console.error(error));
 ```
 
-### Promise methods
-- `Promise.all`: fulfills when all fulfill; rejects if one rejects.
-- `Promise.allSettled`: waits for all results.
-- `Promise.race`: settles with the first settled result.
-- `Promise.any`: fulfills with the first fulfilled result.
+## 9.7 Promise chaining
 
-### async/await
-**Definition:** Readable syntax for Promise-based code.
+A `.then()` callback can return a value or another Promise. The next `.then()` receives the resolved value. Errors can be handled with `.catch()`.
+
+## 9.8 async/await
+
+**Definition:** Syntax for writing Promise-based code clearly.
 
 ```js
-async function getUser() {
+async function loadUser() {
   try {
-    return await fetchUser();
+    const user = await getUserFromDatabase();
+    return user;
   } catch (error) {
     console.error(error);
     throw error;
@@ -424,79 +1019,171 @@ async function getUser() {
 }
 ```
 
-An async function always returns a Promise.
+An `async` function always returns a Promise.
 
-### Sequential vs parallel
+## 9.9 Promise.all
+
+Waits for all Promises to fulfill. It rejects when one input rejects.
 
 ```js
-// Sequential
-const user = await getUser();
-const posts = await getPosts();
-
-// Parallel, if independent
-const [user2, posts2] = await Promise.all([
-  getUser(),
-  getPosts()
+const [users, products] = await Promise.all([
+  getUsers(),
+  getProducts()
 ]);
 ```
 
-**Quick revision:** Callback is a passed function; Promise represents a future result; async/await makes Promise code easier to read. Always handle rejections.
+Use it when tasks are independent and all results are required.
+
+## 9.10 Promise.allSettled
+
+Waits until all input Promises settle and returns each outcome. Useful when one failed task should not hide the other results.
+
+## 9.11 Promise.race
+
+Settles with the first input Promise that settles, whether fulfilled or rejected.
+
+## 9.12 Promise.any
+
+Fulfills with the first fulfilled Promise. It rejects with an AggregateError if every input rejects.
+
+## 9.13 Sequential vs parallel operations
+
+```js
+// Sequential: second operation waits for the first.
+const user = await getUser();
+const orders = await getOrders();
+
+// Parallel: independent operations run together.
+const [user2, orders2] = await Promise.all([
+  getUser(),
+  getOrders()
+]);
+```
+
+Do not run operations in parallel when the second depends on the first result.
+
+## 9.14 Common async mistakes
+- Forgetting `await`.
+- Not returning a Promise from a helper.
+- Ignoring rejected Promises.
+- Running dependent tasks in parallel.
+- Using `forEach` when awaiting each async operation is required.
+- Creating unhandled rejections.
+
+**Quick revision:** Callback is a passed function; Promise represents a future result; async/await is Promise syntax; use Promise combinators according to the task.
 
 ---
 
-# 8. Events, Event Loop and Timers
+# 10. Event Loop, Events and Timers
 
-### EventEmitter
-**Definition:** Built-in event-listener pattern.
+## 10.1 What is the event loop?
+
+**Definition:** Mechanism coordinating callbacks and asynchronous operations.
+
+The event loop lets Node.js process timers, I/O callbacks and other scheduled work while JavaScript executes.
+
+## 10.2 Call stack
+
+**Definition:** Structure tracking currently executing function calls.
+
+When a function is called, it is added to the call stack. When it returns, it is removed.
+
+## 10.3 Event loop diagram
+
+```text
+          JavaScript Code
+                 |
+                 v
+             Call Stack
+                 |
+          Start async work
+                 |
+                 v
+        Operating System / libuv
+                 |
+          Operation completes
+                 |
+                 v
+       Event Loop scheduling
+                 |
+                 v
+       Callback / Promise work
+                 |
+                 v
+             Call Stack
+```
+
+This is a simplified conceptual diagram, not a complete representation of every queue and phase.
+
+## 10.4 Event loop phases
+
+At a high level, Node.js event-loop phases include:
+1. Timers
+2. Pending callbacks
+3. Idle/prepare (internal)
+4. Poll
+5. Check
+6. Close callbacks
+
+The details and timing can vary with Node.js versions and execution context.
+
+## 10.5 Microtasks
+
+Promise reaction callbacks are processed through the microtask mechanism. Node.js also has the `process.nextTick` queue, which has special scheduling priority.
+
+## 10.6 process.nextTick
+
+Schedules a callback to run after the current operation, before the event loop continues to its next phase. Recursive or excessive use can starve I/O.
+
+## 10.7 setTimeout
+
+Schedules a callback to run after a minimum delay. It is not an exact real-time guarantee.
+
+## 10.8 setInterval
+
+Schedules a callback repeatedly at a specified interval. Clear it when it is no longer needed.
+
+## 10.9 setImmediate
+
+Schedules a callback in the event loop's check phase.
+
+## 10.10 EventEmitter
+
+**Definition:** Built-in pattern for emitting and listening to events.
 
 ```js
 import { EventEmitter } from "node:events";
 
-const emitter = new EventEmitter();
+const events = new EventEmitter();
 
-emitter.on("userCreated", user => console.log(user.name));
-emitter.emit("userCreated", { name: "Aryan" });
+events.on("orderPlaced", order => {
+  console.log("Order:", order.id);
+});
+
+events.emit("orderPlaced", { id: 101 });
 ```
 
 Methods:
-- `on()`: add listener.
-- `once()`: run once.
-- `emit()`: trigger event.
+- `on()`: register listener.
+- `once()`: register one-time listener.
+- `emit()`: emit event.
 - `off()`: remove listener.
 
-### Event loop
-**Definition:** Mechanism that schedules callbacks and asynchronous work.
+## 10.11 Where are events used?
 
-High-level phases include timers, pending callbacks, poll, check and close callbacks. Do not assume one simple callback order in every context.
+Examples include order notifications, logging, file operations and internal application events.
 
-### Timers
-
-```js
-const timeout = setTimeout(() => console.log("Once"), 1000);
-const interval = setInterval(() => console.log("Repeat"), 2000);
-
-clearTimeout(timeout);
-clearInterval(interval);
-
-setImmediate(() => console.log("Check phase"));
-process.nextTick(() => console.log("Next tick"));
-```
-
-- `setTimeout`: schedules once after a delay.
-- `setInterval`: schedules repeatedly.
-- `setImmediate`: schedules in the check phase.
-- `process.nextTick`: runs before the event loop continues to its next phase; excessive use can starve I/O.
-
-Promise reactions use the microtask queue.
-
-**Quick revision:** EventEmitter handles custom events; event loop coordinates asynchronous callbacks; timers are not exact real-time guarantees.
+**Quick revision:** Event loop coordinates asynchronous callbacks; `nextTick`, Promise microtasks and timers have different scheduling behavior; EventEmitter handles custom events.
 
 ---
 
-# 9. Buffers and Streams
+# 11. Buffers and Streams
 
-### Buffer
+## 11.1 What is a Buffer?
+
 **Definition:** Fixed-length container for raw bytes.
+
+Buffers are useful for binary data such as images, files, audio and network packets.
 
 ```js
 const buffer = Buffer.from("Hello");
@@ -504,16 +1191,56 @@ console.log(buffer);
 console.log(buffer.toString("utf8"));
 ```
 
-`Buffer.alloc(size)` initializes memory. Use `Buffer.allocUnsafe()` only when you understand that memory may contain old data until overwritten.
+## 11.2 Buffer allocation
 
-### Stream
-**Definition:** Data processed in chunks.
+```js
+const safeBuffer = Buffer.alloc(10);
+const data = Buffer.from("Node");
+```
 
-Types:
-- Readable: data can be read.
-- Writable: data can be written.
-- Duplex: readable and writable.
-- Transform: modifies data while passing it through.
+`Buffer.alloc()` initializes memory. `Buffer.allocUnsafe()` may expose old memory contents until overwritten, so use it only when you understand the implications.
+
+## 11.3 What is a Stream?
+
+**Definition:** Interface for processing data in chunks.
+
+Instead of loading an entire large file into memory, a stream can process it piece by piece.
+
+## 11.4 Four stream types
+
+| Type | Purpose |
+|---|---|
+| Readable | Data can be read |
+| Writable | Data can be written |
+| Duplex | Readable and writable |
+| Transform | Changes data while passing it through |
+
+## 11.5 Readable stream
+
+```js
+import { createReadStream } from "node:fs";
+
+const stream = createReadStream("large.txt", "utf8");
+
+stream.on("data", chunk => console.log(chunk));
+stream.on("end", () => console.log("Completed"));
+stream.on("error", console.error);
+```
+
+## 11.6 Writable stream
+
+```js
+import { createWriteStream } from "node:fs";
+
+const output = createWriteStream("output.txt");
+output.write("Hello ");
+output.write("Node.js");
+output.end();
+```
+
+## 11.7 Pipe and pipeline
+
+`pipe()` connects a readable stream to a writable stream. `pipeline()` is often preferred for composed streams because it provides better error handling.
 
 ```js
 import { createReadStream, createWriteStream } from "node:fs";
@@ -525,88 +1252,102 @@ await pipeline(
 );
 ```
 
-### Backpressure
-**Definition:** Slowing a producer when a consumer cannot keep up.
+## 11.8 Backpressure
 
-Streams manage flow so large data does not need to be loaded fully into memory.
+**Definition:** Flow control when a consumer is slower than a producer.
 
-**Quick revision:** Buffer stores bytes; streams process chunks; backpressure prevents a fast producer from overwhelming a slow consumer.
+Backpressure prevents a fast producer from overwhelming a slow consumer and helps control memory use.
+
+**Quick revision:** Buffers represent bytes; streams process chunks; backpressure controls data flow.
 
 ---
 
-# 10. HTTP Module
+# 12. HTTP and Web Server Fundamentals
 
-### HTTP
-**Definition:** Protocol for client-server communication.
+## 12.1 What is HTTP?
+
+HTTP is a request-response protocol used by clients and servers.
+
+## 12.2 HTTP request parts
+
+A request can contain:
+- Method
+- URL/path
+- Headers
+- Optional body
+
+## 12.3 HTTP response parts
+
+A response contains:
+- Status code
+- Headers
+- Optional body
+
+## 12.4 Create a server using Node's HTTP module
 
 ```js
 import http from "node:http";
 
 const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "application/json" });
-  res.end(JSON.stringify({ message: "Hello Node" }));
+  res.end(JSON.stringify({ message: "Hello from Node.js" }));
 });
 
-server.listen(3000, () => console.log("Server on 3000"));
+server.listen(3000, () => {
+  console.log("Server running on port 3000");
+});
 ```
 
-### Request properties
+## 12.5 Request object
+
+Important properties include:
 - `req.method`
 - `req.url`
 - `req.headers`
 
-### Response methods
-- `res.statusCode`
-- `res.setHeader()`
+## 12.6 Response object
+
+Important methods include:
 - `res.writeHead()`
+- `res.setHeader()`
 - `res.write()`
 - `res.end()`
 
-### HTTP methods
+## 12.7 What is a web server?
 
-| Method | Purpose |
-|---|---|
-| GET | Read |
-| POST | Create or submit |
-| PUT | Replace |
-| PATCH | Partially update |
-| DELETE | Remove |
+**Definition:** Software that receives and responds to HTTP requests.
 
-### Common status codes
+Node's HTTP module can create a server directly. Express builds on Node's HTTP capabilities and provides easier routing and middleware.
 
-| Code | Meaning |
-|---|---|
-| 200 | OK |
-| 201 | Created |
-| 204 | No Content |
-| 400 | Bad Request |
-| 401 | Authentication required |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 409 | Conflict |
-| 422 | Unprocessable Content |
-| 429 | Too Many Requests |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
-
-**Quick revision:** `http.createServer()` creates a server; request contains client information; response sends data back.
+**Quick revision:** HTTP carries requests and responses; Express simplifies building HTTP applications.
 
 ---
 
-# 11. Express.js Fundamentals
+# 13. Express.js Introduction and Setup
 
-### Express.js
+## 13.1 What is Express.js?
+
 **Definition:** Minimal web framework for Node.js.
 
-It simplifies routing, middleware and HTTP request handling.
+Express provides routing, middleware support and convenient request/response methods. It is widely used to build REST APIs.
 
-### Install
+## 13.2 Why use Express?
+
+Without a framework, developers must manually handle URL parsing, route matching, request bodies and response logic. Express provides a simpler structure for these common tasks.
+
+## 13.3 Install Express
 
 ```bash
+mkdir backend
+cd backend
+npm init -y
 npm install express
+npm install --save-dev nodemon
 ```
 
-### Basic server
+Set `"type": "module"` in `package.json` if using ES module syntax.
+
+## 13.4 First Express server
 
 ```js
 import express from "express";
@@ -614,250 +1355,639 @@ import express from "express";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
-
 app.get("/", (req, res) => {
-  res.send("Hello Express");
+  res.send("Welcome to Express");
 });
 
-app.listen(PORT, () => console.log(`Server running on ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 ```
 
-### Send responses
+## 13.5 JSON body parser
+
+```js
+app.use(express.json());
+```
+
+This middleware parses incoming JSON request bodies and makes the parsed data available as `req.body`. Register it before routes that need it.
+
+## 13.6 URL-encoded body parser
+
+```js
+app.use(express.urlencoded({ extended: true }));
+```
+
+This parses URL-encoded form bodies.
+
+## 13.7 Send responses
 
 ```js
 res.send("Hello");
 res.json({ message: "Success" });
 res.status(201).json({ message: "Created" });
+res.status(204).end();
 ```
 
-### Request properties
-- `req.params`: route parameters.
-- `req.query`: query string.
-- `req.body`: parsed body.
-- `req.headers`: headers.
-- `req.method`: HTTP method.
+## 13.8 Nodemon
 
-### Nodemon
-**Definition:** Development tool that restarts Node when files change.
-
-```bash
-npm install --save-dev nodemon
-```
+Nodemon watches files and restarts the development server when changes occur.
 
 ```json
 {
   "scripts": {
-    "dev": "nodemon server.js",
-    "start": "node server.js"
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js"
   }
 }
 ```
 
-**Quick revision:** Express is a Node web framework; `express.json()` parses JSON request bodies; `res.json()` sends JSON.
+Run:
+
+```bash
+npm run dev
+```
+
+## 13.9 Express application flow
+
+```text
+Client Request
+     |
+     v
+Express Application
+     |
+     v
+Global Middleware
+     |
+     v
+Route Matching
+     |
+     v
+Route Middleware
+     |
+     v
+Controller
+     |
+     v
+Service / Model
+     |
+     v
+Database
+     |
+     v
+Response to Client
+```
+
+**Quick revision:** Express is a Node web framework; `express.json()` parses JSON; `app.listen()` starts the HTTP server.
 
 ---
 
-# 12. Express Routing and Middleware
+# 14. Express Routing and Request/Response
 
-### Routing
-**Definition:** Mapping HTTP requests to handler functions.
+## 14.1 What is routing?
+
+**Definition:** Mapping a request method and path to handler logic.
 
 ```js
-app.get("/users", (req, res) => res.json([]));
-app.post("/users", (req, res) => res.status(201).json(req.body));
+app.get("/users", (req, res) => {
+  res.json({ message: "All users" });
+});
+
+app.post("/users", (req, res) => {
+  res.status(201).json(req.body);
+});
 ```
 
-### Route parameters
+## 14.2 Route parameters
+
+Route parameters identify a resource in the path.
 
 ```js
 app.get("/users/:id", (req, res) => {
-  res.json({ id: req.params.id });
+  res.json({ userId: req.params.id });
 });
 ```
 
-### Query parameters
-For `/products?category=books`:
+For `/users/25`, `req.params.id` is `"25"`.
+
+## 14.3 Query parameters
+
+Query parameters filter or control a request.
+
+For `/products?category=books&page=2`:
 
 ```js
 app.get("/products", (req, res) => {
-  res.json({ category: req.query.category });
+  res.json({
+    category: req.query.category,
+    page: req.query.page
+  });
 });
 ```
 
-### Express Router
-**Definition:** Modular route handler.
+## 14.4 Request body
+
+The request body contains data sent by the client, often with POST, PUT or PATCH. Parse it with appropriate middleware and validate it before use.
+
+## 14.5 Route parameters vs query parameters vs body
+
+| Source | Example | Typical purpose |
+|---|---|---|
+| Params | `/users/25` | Identify a resource |
+| Query | `?page=2` | Filter, sort, paginate |
+| Body | `{ "name": "A" }` | Submit resource data |
+
+## 14.6 Express Router
+
+**Definition:** Separate route group for modular APIs.
+
+`routes/userRoutes.js`:
 
 ```js
 import { Router } from "express";
 
 const router = Router();
-router.get("/", (req, res) => res.json([]));
-router.get("/:id", (req, res) => res.json({ id: req.params.id }));
+
+router.get("/", (req, res) => {
+  res.json({ message: "All users" });
+});
+
+router.get("/:id", (req, res) => {
+  res.json({ id: req.params.id });
+});
 
 export default router;
 ```
 
+In `app.js`:
+
 ```js
-app.use("/api/users", userRouter);
+import userRoutes from "./routes/userRoutes.js";
+
+app.use("/api/users", userRoutes);
 ```
 
-### Middleware
+## 14.7 Route organization
+
+Separate routes by resource: users, products, orders, authentication and so on. Keep route files focused on mapping paths to middleware and controllers.
+
+**Quick revision:** Params identify resources; query strings filter or paginate; body carries submitted data; Router organizes endpoint groups.
+
+---
+
+# 15. Middleware in Express
+
+## 15.1 What is middleware?
+
 **Definition:** Function that runs during the request-response cycle.
+
+Middleware can execute code, inspect or modify the request, modify the response, end the response, or pass control to the next middleware.
+
+## 15.2 Middleware flow
+
+```text
+Request
+   |
+   v
+Middleware 1 (logging)
+   |
+   v
+Middleware 2 (JSON parsing)
+   |
+   v
+Middleware 3 (authentication)
+   |
+   v
+Route Handler
+   |
+   v
+Response
+```
+
+If middleware neither sends a response nor calls `next()`, the request may remain pending.
+
+## 15.3 Basic custom middleware
 
 ```js
 function logger(req, res, next) {
-  console.log(req.method, req.url);
+  console.log(req.method, req.originalUrl);
   next();
 }
+
 app.use(logger);
 ```
 
-Middleware can read or modify request/response, end the response, or call `next()`.
+## 15.4 Middleware types
 
-### Middleware types
-- Built-in: `express.json()`, `express.static()`.
-- Application-level: `app.use()`.
-- Router-level: `router.use()`.
-- Third-party: CORS, logging packages.
-- Error-handling: `(err, req, res, next)`.
+### Application-level middleware
+Registered on the Express app with `app.use()` or HTTP method functions.
 
-### Error middleware
+### Router-level middleware
+Registered on an Express Router.
+
+### Built-in middleware
+Examples: `express.json()`, `express.urlencoded()` and `express.static()`.
+
+### Third-party middleware
+Packages that provide features such as CORS, security headers and request logging.
+
+### Error-handling middleware
+Uses four parameters: `(err, req, res, next)`.
+
+## 15.5 Authentication middleware
+
+Authentication middleware verifies credentials, such as a session or token, and attaches trusted user information to the request.
+
+A check that merely confirms an Authorization header exists is not sufficient authentication.
+
+## 15.6 Authorization middleware
+
+Authorization checks whether an authenticated user is allowed to perform an action. For example, only an admin may delete a user account.
+
+## 15.7 Error middleware
 
 ```js
 function errorHandler(err, req, res, next) {
   console.error(err);
-  res.status(err.statusCode || 500).json({
-    message: err.statusCode ? err.message : "Internal server error"
+
+  const status = err.statusCode || 500;
+  res.status(status).json({
+    message: status === 500 ? "Internal server error" : err.message
   });
 }
+
 app.use(errorHandler);
 ```
 
-Register error middleware after routes. Middleware order matters.
+Register it after routes and not-found handling. Express versions differ in how rejected async handlers are propagated; understand the behavior of the version used in your project.
 
-**Quick revision:** Router organizes endpoints; middleware runs during request handling; error middleware has four parameters.
+## 15.8 Middleware order
+
+Order matters. Common order:
+1. Security and request logging middleware.
+2. Body parsing middleware.
+3. Cookie or session middleware if used.
+4. Routes and route-specific middleware.
+5. Not-found handler.
+6. Error handler.
+
+**Quick revision:** Middleware runs during request handling; `next()` continues the chain; error middleware has four arguments; order matters.
 
 ---
 
-# 13. REST APIs and CRUD
+# 16. REST API Design and CRUD
 
-### API
-**Definition:** Contract for software communication.
+## 16.1 What is REST?
 
-### REST
-**Definition:** Architectural style for resource-based HTTP APIs.
+**Definition:** Architectural style for resource-based network APIs.
 
-### CRUD
-Create, Read, Update, Delete.
+REST APIs commonly use resources, stateless requests, standard HTTP methods and meaningful status codes.
 
-| Action | Method | Endpoint |
+## 16.2 What is CRUD?
+
+CRUD stands for Create, Read, Update and Delete.
+
+## 16.3 CRUD endpoint structure
+
+| Operation | HTTP method | Endpoint |
 |---|---|---|
 | Get all users | GET | `/api/users` |
 | Get one user | GET | `/api/users/:id` |
 | Create user | POST | `/api/users` |
 | Replace user | PUT | `/api/users/:id` |
-| Partial update | PATCH | `/api/users/:id` |
+| Partially update | PATCH | `/api/users/:id` |
 | Delete user | DELETE | `/api/users/:id` |
 
-### Basic in-memory CRUD example
+## 16.4 Controller
 
-```js
-import express from "express";
+**Definition:** Function that handles an HTTP request and response.
 
-const app = express();
-app.use(express.json());
+Controllers should coordinate validation, services and responses. Keep complex business rules out of large route callbacks.
 
-let users = [];
-let nextId = 1;
+## 16.5 Service layer
 
-app.get("/api/users", (req, res) => res.json(users));
+**Definition:** Module containing application business logic.
 
-app.get("/api/users/:id", (req, res) => {
-  const user = users.find(u => u.id === Number(req.params.id));
-  if (!user) return res.status(404).json({ message: "User not found" });
-  res.json(user);
-});
+For example, a user service may create accounts, check business rules and call the user model.
 
-app.post("/api/users", (req, res) => {
-  const { name, email } = req.body;
-  if (!name || !email) {
-    return res.status(400).json({ message: "Name and email required" });
-  }
-  const user = { id: nextId++, name, email };
-  users.push(user);
-  res.status(201).json(user);
-});
+## 16.6 Model layer
 
-app.patch("/api/users/:id", (req, res) => {
-  const user = users.find(u => u.id === Number(req.params.id));
-  if (!user) return res.status(404).json({ message: "User not found" });
-  if (typeof req.body.name === "string") user.name = req.body.name;
-  if (typeof req.body.email === "string") user.email = req.body.email;
-  res.json(user);
-});
+**Definition:** Application representation of database data.
 
-app.delete("/api/users/:id", (req, res) => {
-  const index = users.findIndex(u => u.id === Number(req.params.id));
-  if (index < 0) return res.status(404).json({ message: "User not found" });
-  users.splice(index, 1);
-  res.status(204).end();
-});
+With Mongoose, a model provides methods to create, read, update and delete MongoDB documents.
 
-app.listen(3000);
-```
+## 16.7 Request validation
 
-This is for learning only; data disappears on restart. Production needs persistent storage, validation, authorization and safe update-field allow-lists.
+Validate:
+- Required fields.
+- Data types.
+- String lengths.
+- Email formats.
+- Allowed enum values.
+- Numeric ranges.
+- Resource ownership and permissions.
 
-### Pagination, filtering and sorting
-- Pagination: `?page=1&limit=10`
-- Filtering: `?status=active`
-- Sorting: `?sort=createdAt`
+Never assume client-side validation is enough.
 
-Validate query values and allow-list sort fields.
+## 16.8 Pagination
 
-### API versioning
+**Definition:** Returning a large result set in smaller pages.
+
+Example: `GET /api/products?page=1&limit=10`.
+
+Validate page and limit. Put a maximum limit on client requests.
+
+## 16.9 Filtering and sorting
+
+Example: `/api/products?category=books&sort=price`.
+
+Allow-list sortable fields and validate filter values. Do not pass arbitrary user-supplied query objects directly into MongoDB.
+
+## 16.10 API versioning
+
 Example: `/api/v1/users`.
 
-### Postman
+Versioning helps evolve an API while managing compatibility for clients.
+
+## 16.11 Postman
+
 **Definition:** Tool for sending and testing API requests.
 
-**Quick revision:** REST exposes resources; CRUD maps to create/read/update/delete; validate inputs; paginate large result sets.
+Use it to test methods, headers, authentication, query parameters, request bodies, status codes and error responses.
+
+**Quick revision:** REST organizes APIs around resources; CRUD maps to HTTP operations; validate all inputs; use pagination for large collections.
 
 ---
 
-# 14. MongoDB and Mongoose
+# 17. MongoDB Fundamentals
 
-### MongoDB
+## 17.1 What is MongoDB?
+
 **Definition:** Document-oriented NoSQL database.
 
-MongoDB stores BSON documents in collections.
+MongoDB stores records as BSON documents inside collections. BSON is a binary representation of JSON-like documents with additional data types.
 
-### SQL vs MongoDB
+## 17.2 Why use MongoDB?
 
-| SQL | MongoDB |
+- Flexible document structure.
+- Natural fit for JSON-like application data.
+- Supports indexes and aggregation.
+- Supports replication and sharding.
+- Integrates with Node.js through drivers and ODMs such as Mongoose.
+
+MongoDB is not automatically better than SQL. Choose a database based on data relationships, consistency requirements, query patterns and operational needs.
+
+## 17.3 MongoDB terminology
+
+| MongoDB | Relational database analogy |
 |---|---|
-| Tables | Collections |
-| Rows | Documents |
-| Columns | Fields |
-| Relational model | Document model |
+| Database | Database |
+| Collection | Table (rough analogy) |
+| Document | Row (rough analogy) |
+| Field | Column (rough analogy) |
+| `_id` | Unique record identifier |
 
-### Database terms
-- Database: contains collections.
-- Collection: group of documents.
-- Document: record with fields.
-- `_id`: unique identifier by default.
+These are useful comparisons, but document databases and relational databases have different data models.
 
-### Mongoose
-**Definition:** ODM library for MongoDB and Node.js.
+## 17.4 Document example
 
-It provides schemas, models, validation and query helpers.
+```json
+{
+  "_id": "generated-id",
+  "name": "Aryan",
+  "email": "aryan@example.com",
+  "skills": ["Node.js", "React"],
+  "active": true
+}
+```
 
-### Install and connect
+A document can contain nested objects and arrays.
+
+## 17.5 Collections
+
+**Definition:** Groups of related MongoDB documents.
+
+For example, an application might have `users`, `products`, `orders` and `reviews` collections.
+
+## 17.6 `_id` field
+
+MongoDB documents normally have a unique `_id` field. If not supplied, the driver or database creates an ObjectId by default.
+
+## 17.7 ObjectId
+
+**Definition:** Common BSON identifier type used by MongoDB.
+
+ObjectIds are unique identifiers with an embedded time component. Do not treat them as secure secrets or authorization tokens.
+
+## 17.8 MongoDB Compass
+
+**Definition:** GUI for viewing and managing MongoDB data.
+
+Compass helps browse databases, collections and documents, build queries and inspect indexes.
+
+## 17.9 MongoDB Atlas
+
+**Definition:** Managed cloud MongoDB service.
+
+Atlas hosts MongoDB clusters and provides tools for access management, monitoring and backups. Configure database users and network access securely.
+
+## 17.10 MongoDB local vs Atlas
+
+- Local MongoDB: database runs on your computer or server.
+- Atlas: database is hosted and managed in the cloud.
+
+**Quick revision:** MongoDB stores BSON documents in collections; `_id` uniquely identifies a document; Atlas is managed cloud MongoDB.
+
+---
+
+# 18. MongoDB CRUD and Query Operators
+
+## 18.1 Connect using the MongoDB Node.js driver
+
+The official MongoDB driver can be used directly. Mongoose is an alternative ODM.
+
+```bash
+npm install mongodb
+```
+
+```js
+import { MongoClient } from "mongodb";
+
+const client = new MongoClient(process.env.MONGODB_URI);
+
+await client.connect();
+const db = client.db("appDatabase");
+const users = db.collection("users");
+```
+
+## 18.2 Insert one document
+
+```js
+await users.insertOne({
+  name: "Aryan",
+  email: "aryan@example.com"
+});
+```
+
+## 18.3 Insert many documents
+
+```js
+await users.insertMany([
+  { name: "Asha", active: true },
+  { name: "Ravi", active: false }
+]);
+```
+
+## 18.4 Find documents
+
+```js
+const allUsers = await users.find({}).toArray();
+const activeUsers = await users.find({ active: true }).toArray();
+```
+
+## 18.5 Find one document
+
+```js
+const user = await users.findOne({ email: "aryan@example.com" });
+```
+
+## 18.6 Update one document
+
+```js
+await users.updateOne(
+  { email: "aryan@example.com" },
+  { $set: { active: true } }
+);
+```
+
+## 18.7 Delete one document
+
+```js
+await users.deleteOne({ email: "aryan@example.com" });
+```
+
+## 18.8 Comparison operators
+
+| Operator | Meaning |
+|---|---|
+| `$eq` | Equal |
+| `$ne` | Not equal |
+| `$gt` | Greater than |
+| `$gte` | Greater than or equal |
+| `$lt` | Less than |
+| `$lte` | Less than or equal |
+| `$in` | Matches one value in a list |
+| `$nin` | Matches none of a list |
+
+Example:
+
+```js
+const products = await db.collection("products")
+  .find({ price: { $gte: 100, $lte: 500 } })
+  .toArray();
+```
+
+## 18.9 Logical operators
+
+- `$and`: all conditions must match.
+- `$or`: at least one condition matches.
+- `$not`: negates a condition.
+- `$nor`: none of the conditions match.
+
+```js
+const result = await users.find({
+  $or: [
+    { role: "admin" },
+    { active: true }
+  ]
+}).toArray();
+```
+
+## 18.10 Projection
+
+**Definition:** Selecting which fields to return.
+
+```js
+const result = await users.find(
+  {},
+  { projection: { name: 1, email: 1 } }
+).toArray();
+```
+
+Projection reduces unnecessary data transfer. Be careful not to return sensitive fields.
+
+## 18.11 Sorting and limiting
+
+```js
+const recentUsers = await users.find({})
+  .sort({ createdAt: -1 })
+  .limit(10)
+  .toArray();
+```
+
+## 18.12 Indexes
+
+**Definition:** Data structures that improve selected query performance.
+
+Indexes can make reads faster, but they use storage and add overhead to writes. Create indexes based on actual query patterns and measure performance.
+
+```js
+await users.createIndex({ email: 1 }, { unique: true });
+```
+
+## 18.13 Unique index
+
+A unique index prevents duplicate indexed values. Existing duplicate data can prevent index creation. Handle duplicate-key errors in application code.
+
+## 18.14 Aggregation pipeline
+
+**Definition:** Sequence of stages that transforms and analyzes documents.
+
+```js
+const summary = await db.collection("orders").aggregate([
+  { $match: { status: "paid" } },
+  { $group: {
+      _id: "$userId",
+      totalAmount: { $sum: "$amount" }
+  }},
+  { $sort: { totalAmount: -1 } }
+]).toArray();
+```
+
+Common stages:
+- `$match`: filter documents.
+- `$group`: group and calculate.
+- `$project`: shape output.
+- `$sort`: sort results.
+- `$limit`: limit output.
+- `$unwind`: expand an array into documents.
+- `$lookup`: join data from another collection.
+
+**Quick revision:** CRUD uses insert, find, update and delete; query operators filter; indexes speed selected queries; aggregation processes data in stages.
+
+---
+
+# 19. Mongoose: Schema, Model and Validation
+
+## 19.1 What is Mongoose?
+
+**Definition:** Object Data Modeling library for MongoDB and Node.js.
+
+Mongoose provides schemas, models, validation, middleware and convenient query APIs.
+
+## 19.2 What is an ODM?
+
+**Definition:** Object Document Mapper.
+
+An ODM maps application objects to document database records. Mongoose is an ODM for MongoDB.
+
+## 19.3 Install Mongoose
 
 ```bash
 npm install mongoose
 ```
+
+## 19.4 Connect to MongoDB
 
 ```js
 import mongoose from "mongoose";
@@ -866,108 +1996,267 @@ await mongoose.connect(process.env.MONGODB_URI);
 console.log("MongoDB connected");
 ```
 
-Keep the connection string in environment variables.
+Keep the connection string in environment variables. Handle connection failures during startup.
 
-### Schema and model
+## 19.5 What is a Schema?
+
+**Definition:** Definition of document fields, types and rules.
+
+A schema describes the expected structure and validation behavior of a Mongoose document.
 
 ```js
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
-  name: { type: String, required: true, trim: true },
-  email: { type: String, required: true, lowercase: true },
-  age: { type: Number, min: 0 }
+  name: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  email: {
+    type: String,
+    required: true,
+    lowercase: true
+  },
+  age: {
+    type: Number,
+    min: 0
+  }
 }, { timestamps: true });
-
-const User = mongoose.model("User", userSchema);
 ```
 
-`unique` is an index option, not a normal Mongoose validator. Handle duplicate-key errors.
+## 19.6 What is a Model?
 
-### CRUD operations
+**Definition:** Constructor used to work with a MongoDB collection.
 
 ```js
-// Create
-const user = await User.create({ name: "Aryan", email: "aryan@example.com" });
-
-// Read
-const users = await User.find();
-const oneUser = await User.findById(id);
-
-// Update
-const updated = await User.findByIdAndUpdate(
-  id,
-  { name: "New Name" },
-  { new: true, runValidators: true }
-);
-
-// Delete
-const deleted = await User.findByIdAndDelete(id);
+const User = mongoose.model("User", userSchema);
+export default User;
 ```
 
-Allow-list fields when updating; do not blindly pass the entire request body.
+The model provides methods for creating, finding, updating and deleting documents.
 
-### Validation
-Common rules: `required`, `min`, `max`, `minlength`, `maxlength`, `enum`, custom validators.
+## 19.7 Schema vs Model
 
-### Relationships
-- Embedding: store related data inside a document.
-- Referencing: store another document's ID.
+| Schema | Model |
+|---|---|
+| Defines structure and rules | Performs database operations |
+| Describes document shape | Represents a collection interface |
+| Used to create a model | Created from a schema |
 
-Choose based on access patterns and data lifecycle.
+## 19.8 Create a document
 
-### populate()
-**Definition:** Replaces referenced IDs with related documents.
+```js
+const user = await User.create({
+  name: "Aryan",
+  email: "aryan@example.com",
+  age: 23
+});
+```
+
+## 19.9 Read documents
+
+```js
+const users = await User.find();
+const user = await User.findById(id);
+const activeUsers = await User.find({ active: true });
+```
+
+## 19.10 Update a document
+
+```js
+const updatedUser = await User.findByIdAndUpdate(
+  id,
+  { name: "Updated Name" },
+  { new: true, runValidators: true }
+);
+```
+
+Use an allow-list of permitted update fields. Do not pass arbitrary request bodies directly into update operations.
+
+## 19.11 Delete a document
+
+```js
+const deletedUser = await User.findByIdAndDelete(id);
+```
+
+## 19.12 Mongoose validation
+
+Common schema validators:
+- `required`
+- `min` and `max`
+- `minlength` and `maxlength`
+- `enum`
+- custom validators
+
+Validation helps enforce data rules, but API input should also be validated before database operations.
+
+## 19.13 What does unique mean?
+
+`unique: true` requests a unique database index. It is not a normal Mongoose validator. Handle MongoDB duplicate-key errors.
+
+## 19.14 Timestamps
+
+```js
+new mongoose.Schema(
+  { name: String },
+  { timestamps: true }
+);
+```
+
+Mongoose can maintain `createdAt` and `updatedAt` fields.
+
+## 19.15 Mongoose middleware
+
+Mongoose middleware runs before or after certain model and document operations. It is sometimes called hooks. Use it for appropriate cross-cutting model behavior, not as a substitute for clear application services.
+
+## 19.16 `lean()`
+
+`lean()` returns plain JavaScript objects rather than full Mongoose documents. It can reduce overhead for read-only queries, but those objects do not have normal document methods or change tracking.
+
+**Quick revision:** Schema defines structure; model performs database operations; validation checks fields; unique is an index; `lean()` returns plain objects.
+
+---
+
+# 20. MongoDB Relationships, Populate and Aggregation
+
+## 20.1 Why do relationships matter?
+
+Applications often store related data. For example, an order belongs to a user, and a post may have an author.
+
+MongoDB supports embedding related data or referencing documents by ID.
+
+## 20.2 Embedding
+
+**Definition:** Store related data inside the same document.
+
+Example:
+
+```json
+{
+  "name": "Aryan",
+  "address": {
+    "city": "Pune",
+    "country": "India"
+  }
+}
+```
+
+Advantages:
+- Related data can be read together.
+- Fewer separate queries.
+- Useful for bounded data that belongs to a parent.
+
+Disadvantages:
+- Repeated data can become duplicated.
+- Large or frequently changing nested data can be difficult to manage.
+
+## 20.3 Referencing
+
+**Definition:** Store another document's identifier.
+
+Example: an order stores a `userId` that refers to a user document.
+
+Advantages:
+- Related data can be maintained separately.
+- Useful for shared or large related records.
+
+Disadvantages:
+- May require additional queries or joins.
+- Application must handle missing references and consistency.
+
+## 20.4 One-to-one, one-to-many and many-to-many
+
+- One-to-one: one user has one profile.
+- One-to-many: one user has many posts.
+- Many-to-many: students can join many courses, and courses can have many students.
+
+Choose embedding or referencing based on how the application reads and updates data.
+
+## 20.5 Mongoose populate
+
+**Definition:** Loads referenced documents for a query.
 
 ```js
 const posts = await Post.find().populate("author");
 ```
 
-### Index
-**Definition:** Data structure that speeds up selected queries.
+Use field selection and limits when populating large relationships.
 
-Indexes use storage and add write overhead. Create them based on query patterns.
-
-### Aggregation
-**Definition:** Pipeline for transforming and analyzing documents.
+## 20.6 Aggregation in Mongoose
 
 ```js
-const result = await Order.aggregate([
-  { $match: { status: "paid" } },
-  { $group: { _id: "$userId", total: { $sum: "$amount" } } }
+const report = await Order.aggregate([
+  { $match: { status: "delivered" } },
+  { $group: {
+      _id: "$userId",
+      orderCount: { $sum: 1 },
+      total: { $sum: "$amount" }
+  }}
 ]);
 ```
 
-### MongoDB Atlas
-**Definition:** Managed cloud MongoDB service.
+Aggregation is useful for reports, summaries and multi-stage data transformations.
 
-Configure network access and database users securely.
+## 20.7 Transactions
 
-**Quick revision:** MongoDB stores documents; Mongoose is an ODM; schema defines structure; model performs database operations.
+**Definition:** Operations committed or rolled back as a unit.
+
+Transactions help when several database writes must succeed or fail together. They require a deployment configuration that supports transactions, such as a replica set or sharded cluster.
+
+**Quick revision:** Embed for data naturally read together; reference shared or separately managed data; populate resolves references; aggregation transforms documents; transactions group writes.
 
 ---
 
-# 15. Authentication and Authorization
+# 21. Authentication and Authorization
 
-### Authentication
-**Definition:** Verifying who a user is.
+## 21.1 What is authentication?
 
-### Authorization
-**Definition:** Checking what a user can access.
+**Definition:** Verifying the identity of a user.
 
-### Typical login flow
-1. User submits credentials.
-2. Validate input.
-3. Find account.
-4. Verify password hash.
-5. Create a session or token.
-6. Verify credentials on later requests.
-7. Check permissions before protected actions.
+Example: verifying a user's email and password during login.
 
-### Password hashing
-**Definition:** One-way transformation for password storage.
+## 21.2 What is authorization?
 
-Never store plain-text passwords. Use a password hashing algorithm such as Argon2id or bcrypt with suitable settings.
+**Definition:** Checking what an authenticated user is allowed to do.
+
+Example: an admin can delete a product, but a normal user cannot.
+
+## 21.3 Authentication flow
+
+```text
+Register / Login Request
+          |
+          v
+    Validate Input
+          |
+          v
+    Find User Record
+          |
+          v
+ Verify Password Hash
+          |
+          v
+ Create Session / Token
+          |
+          v
+ Send Secure Credential
+          |
+          v
+ Client Requests Protected API
+          |
+          v
+ Verify Credential + Check Permission
+          |
+          v
+ Return Protected Data
+```
+
+## 21.4 Password hashing
+
+**Definition:** One-way transformation used to store passwords safely.
+
+Never store plain-text passwords. Use a password-hashing algorithm designed for passwords, such as Argon2id or bcrypt.
 
 ```bash
 npm install bcrypt
@@ -977,13 +2266,18 @@ npm install bcrypt
 import bcrypt from "bcrypt";
 
 const passwordHash = await bcrypt.hash(password, 12);
-const isValid = await bcrypt.compare(password, passwordHash);
+const isCorrect = await bcrypt.compare(password, passwordHash);
 ```
 
-### JWT
-**Definition:** Signed token carrying claims.
+The work factor should be selected using current guidance and measured on the deployment hardware.
 
-A signed JWT is not automatically encrypted. Never put passwords or secrets in its payload.
+## 21.5 What is JWT?
+
+**Definition:** Compact token format carrying signed claims.
+
+JWT commonly contains claims such as a subject and expiry time. A signed JWT is not automatically encrypted, so do not put passwords or secrets in its payload.
+
+## 21.6 Create and verify JWT
 
 ```bash
 npm install jsonwebtoken
@@ -1001,16 +2295,20 @@ const token = jwt.sign(
 const payload = jwt.verify(token, process.env.JWT_SECRET);
 ```
 
-Use a strong secret, verify allowed algorithms and validate claims.
+Use a strong secret or signing key. Verify signatures, allowed algorithms and relevant claims such as issuer, audience and expiry.
 
-### Bearer token middleware
+## 21.7 Authentication middleware
 
 ```js
 function authenticateToken(req, res, next) {
   const header = req.headers.authorization;
-  const token = header?.startsWith("Bearer ") ? header.slice(7) : null;
+  const token = header?.startsWith("Bearer ")
+    ? header.slice(7)
+    : null;
 
-  if (!token) return res.status(401).json({ message: "Token required" });
+  if (!token) {
+    return res.status(401).json({ message: "Authentication required" });
+  }
 
   try {
     req.user = jwt.verify(token, process.env.JWT_SECRET);
@@ -1021,9 +2319,11 @@ function authenticateToken(req, res, next) {
 }
 ```
 
-This is a basic example. Production systems also need issuer/audience checks where appropriate, key management and a token revocation/rotation strategy.
+This is a learning example. A production system also needs suitable key management, claim validation and a token rotation/revocation design.
 
-### Role-based access control
+## 21.8 Role-based access control (RBAC)
+
+**Definition:** Assigning permissions through user roles.
 
 ```js
 function allowRoles(...roles) {
@@ -1036,68 +2336,70 @@ function allowRoles(...roles) {
 }
 ```
 
-Use after authentication middleware.
+Use this after authentication middleware.
 
-### Sessions vs JWT
+## 21.9 Sessions vs JWT
 
 | Sessions | JWT |
 |---|---|
 | Server stores session state | Token carries signed claims |
+| Often uses session ID cookie | Often sent as bearer token or cookie |
 | Easy server-side invalidation | Revocation needs additional design |
-| Often uses a session cookie | Often sent as bearer token or cookie |
+| Requires session storage | Stateless verification is possible |
 
-Neither is automatically more secure; choose based on application requirements.
+Neither is automatically more secure. Choose based on the application's requirements.
 
-### Cookies
-Browser cookies may use `HttpOnly`, `Secure` and `SameSite`. Cookie authentication must consider CSRF protection.
+## 21.10 Cookies
 
-### Logout
-Destroy the server session, or use short-lived access tokens and a refresh-token rotation/revocation strategy.
+Cookies can store session identifiers or tokens. For browser authentication, consider:
+- `HttpOnly`: JavaScript cannot read the cookie.
+- `Secure`: cookie is sent over secure connections.
+- `SameSite`: controls cross-site sending behavior.
 
-**Quick revision:** Authentication = identity; authorization = permission; hash passwords; verify JWTs; plan logout and revocation.
+Cookie-based authentication must consider CSRF protection.
+
+## 21.11 Logout
+
+For sessions, destroy the server-side session. For JWT-based systems, use short-lived access tokens and a refresh-token rotation/revocation strategy when logout must invalidate future use.
+
+**Quick revision:** Authentication verifies identity; authorization checks permissions; hash passwords; verify JWTs; plan token expiry, rotation and logout.
 
 ---
 
-# 16. Validation, Error Handling and Security
+# 22. Security for Node.js APIs
 
-### Validation
-**Definition:** Checking data before processing it.
+## 22.1 Why is backend security important?
 
-Validate body, params, query strings, files and external inputs.
+The backend protects user data, business rules and application resources. A secure-looking frontend does not protect the API because attackers can send requests directly.
 
-### Sanitization
-**Definition:** Normalizing or cleaning input for safe use.
+## 22.2 Input validation
 
-Validation and sanitization are different. Use context-aware output encoding and safe database APIs.
+**Definition:** Checking incoming data before processing it.
 
-### Central error handler
+Validate request body, route parameters, query strings, file uploads and external data.
 
-```js
-app.use((err, req, res, next) => {
-  console.error(err);
-  const status = err.statusCode || 500;
-  res.status(status).json({
-    message: status === 500 ? "Internal server error" : err.message
-  });
-});
-```
+## 22.3 Sanitization
 
-Do not expose stack traces to clients in production.
+**Definition:** Normalizing or cleaning input for a particular use.
 
-### 404 handler
+Validation and sanitization are different. Use safe database APIs and context-aware output encoding. Sanitizing text alone does not prevent every injection attack.
 
-```js
-app.use((req, res) => {
-  res.status(404).json({ message: "Route not found" });
-});
-```
+## 22.4 NoSQL injection
 
-Place after valid routes and before error middleware.
+NoSQL injection occurs when untrusted input changes the meaning of a database query.
 
-### CORS
-**Definition:** Browser mechanism controlling cross-origin access.
+Protection:
+- Validate expected types.
+- Allow-list accepted fields.
+- Do not pass arbitrary request objects directly into database filters.
+- Avoid unsafe query construction.
+- Use least-privilege database access.
 
-CORS is not authentication.
+## 22.5 CORS
+
+**Definition:** Browser mechanism controlling cross-origin resource access.
+
+CORS is not authentication or a firewall. It controls which browser origins may read responses.
 
 ```bash
 npm install cors
@@ -1112,10 +2414,11 @@ app.use(cors({
 }));
 ```
 
-Use an explicit origin allow-list in production.
+Use explicit allowed origins in production. Be careful when combining credentials with CORS.
 
-### Helmet
-**Definition:** Express middleware for security headers.
+## 22.6 Helmet
+
+**Definition:** Express middleware for security-related HTTP headers.
 
 ```bash
 npm install helmet
@@ -1126,51 +2429,163 @@ import helmet from "helmet";
 app.use(helmet());
 ```
 
-### Rate limiting
-**Definition:** Restricting request frequency.
+Review the configuration against the needs of your application.
 
-Use especially for login, password reset and expensive endpoints. Configure trusted proxies correctly.
+## 22.7 Rate limiting
 
-### Common security risks
-- SQL/NoSQL injection
-- XSS
-- CSRF
-- Broken access control
-- Brute-force attacks
-- Unsafe file uploads
-- Secret leaks
-- Dependency vulnerabilities
-- SSRF
-- Sensitive data exposure
+**Definition:** Restricting how frequently a client can call an endpoint.
 
-### Security checklist
+Rate limiting can reduce brute-force login attempts and abuse of expensive endpoints. Configure it correctly behind trusted proxies.
+
+## 22.8 HTTPS
+
+HTTPS protects data in transit using TLS. Production APIs should use HTTPS.
+
+## 22.9 Environment variables and secrets
+
+Do not hard-code:
+- Database connection strings.
+- JWT secrets.
+- API keys.
+- Email credentials.
+- Payment provider secrets.
+
+Use environment variables or a secrets manager. Do not commit `.env` files.
+
+## 22.10 Common security risks
+
+| Risk | Meaning | Basic protection |
+|---|---|---|
+| Injection | Input changes query meaning | Validate and use safe query APIs |
+| XSS | Malicious script runs in a browser | Output encoding and safe rendering |
+| CSRF | Browser sends unwanted authenticated request | CSRF protection and cookie controls |
+| Broken access control | User accesses unauthorized data | Check ownership and permissions |
+| Brute force | Repeated credential guesses | Rate limits and monitoring |
+| Data exposure | Sensitive data returned or leaked | Minimize response fields and protect logs |
+| SSRF | Server is tricked into making unsafe requests | Validate destinations and restrict network access |
+| Unsafe upload | Malicious or oversized file uploaded | File validation, size limits and safe storage |
+
+## 22.11 Security checklist
+
 - Use HTTPS.
-- Validate untrusted input.
+- Validate all untrusted input.
 - Hash passwords securely.
+- Verify credentials and permissions on the server.
 - Keep secrets outside source code.
-- Use least-privilege database access.
+- Use least-privilege database accounts.
 - Restrict CORS origins.
 - Rate-limit sensitive endpoints.
-- Update dependencies.
-- Do not return sensitive fields.
-- Do not log passwords or tokens.
+- Keep dependencies updated.
+- Avoid returning password hashes and sensitive fields.
+- Do not log passwords, tokens or secrets.
+- Back up data and test recovery.
 
-**Quick revision:** Validate inputs; CORS is not authentication; use HTTPS, Helmet, rate limits and least privilege.
+**Quick revision:** CORS is not authentication; validate every input; use HTTPS, secure headers, rate limits and least privilege.
 
 ---
 
-# 17. Testing and Debugging
+# 23. Error Handling, Logging and Configuration
 
-### Testing
-**Definition:** Checking software behavior against expectations.
+## 23.1 What is error handling?
 
-Types:
-- Unit: tests a small function or module.
-- Integration: tests connected components.
-- End-to-end: tests a complete user flow.
-- API: tests HTTP endpoints.
+**Definition:** Detecting and managing failures safely.
 
-### Built-in Node test runner
+An API should return useful status codes and messages without exposing internal details.
+
+## 23.2 Types of errors
+
+- Validation errors: request data is invalid.
+- Authentication errors: credentials are missing or invalid.
+- Authorization errors: user lacks permission.
+- Not-found errors: resource does not exist.
+- Database errors: storage operation failed.
+- Unexpected errors: unhandled application failure.
+
+## 23.3 try/catch
+
+```js
+try {
+  const result = await performOperation();
+  console.log(result);
+} catch (error) {
+  console.error(error);
+}
+```
+
+## 23.4 Centralized error middleware
+
+```js
+app.use((err, req, res, next) => {
+  console.error(err);
+
+  const status = err.statusCode || 500;
+  const message = status === 500
+    ? "Internal server error"
+    : err.message;
+
+  res.status(status).json({ message });
+});
+```
+
+Register it after routes. In production, avoid sending stack traces to clients.
+
+## 23.5 404 handler
+
+```js
+app.use((req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
+```
+
+Place after valid routes and before the error handler.
+
+## 23.6 Logging
+
+**Definition:** Recording application events and failures.
+
+Useful logs include:
+- Request received.
+- Request completed.
+- Database connection status.
+- Authentication failures.
+- Unexpected errors.
+- Background job status.
+
+Do not log passwords, access tokens or sensitive personal data.
+
+## 23.7 Environment configuration
+
+Use separate configuration for development, testing and production. Validate required environment variables at application startup.
+
+## 23.8 dotenv
+
+```bash
+npm install dotenv
+```
+
+```js
+import "dotenv/config";
+
+console.log(process.env.PORT);
+```
+
+Use a `.env.example` file with placeholder values for documentation. Keep the real `.env` out of Git.
+
+**Quick revision:** Use try/catch for expected async failures; centralize unexpected errors; log safely; validate configuration at startup.
+
+---
+
+# 24. Testing and Debugging
+
+## 24.1 What is software testing?
+
+**Definition:** Checking whether software behaves as expected.
+
+Testing finds defects and helps prevent regressions when code changes.
+
+## 24.2 Unit testing
+
+**Definition:** Testing one small function or module.
 
 ```js
 import test from "node:test";
@@ -1180,61 +2595,105 @@ function add(a, b) {
   return a + b;
 }
 
-test("adds two numbers", () => {
+test("adds two values", () => {
   assert.equal(add(2, 3), 5);
 });
 ```
 
-Run:
+Run with:
 
 ```bash
 node --test
 ```
 
-### Supertest
-**Definition:** Library for testing HTTP servers and Express apps.
+## 24.3 Integration testing
 
-Install as a development dependency and use it to send requests and assert responses.
+**Definition:** Testing how connected components work together.
 
-### Debugging
-- Read the full error message.
-- Check the stack trace.
-- Add focused logs.
-- Use the VS Code debugger.
-- Reproduce with a small test.
-- Inspect requests safely.
+Example: test an API route with its controller and test database.
+
+## 24.4 End-to-end testing
+
+**Definition:** Testing a complete user workflow.
+
+Example: register, log in, create a task and retrieve it.
+
+## 24.5 API testing
+
+Check:
+- Method and URL.
+- Request headers.
+- Request body.
+- Status code.
+- Response structure.
+- Validation errors.
+- Authentication and authorization.
+- Database side effects.
+
+## 24.6 Postman
+
+Postman helps send HTTP requests, save request collections and test API behavior.
+
+## 24.7 Supertest
+
+Supertest can send HTTP requests to an Express application in automated tests.
+
+## 24.8 Debugging
+
+**Definition:** Finding and fixing the cause of a defect.
+
+Good debugging process:
+1. Reproduce the issue.
+2. Read the error and stack trace.
+3. Identify the failing layer.
+4. Inspect values safely.
+5. Create a small test.
+6. Fix the root cause.
+7. Re-run related tests.
+
+## 24.9 Node inspector
 
 ```bash
 node --inspect app.js
 node --inspect-brk app.js
 ```
 
-Do not expose the debugger port publicly.
+The debugger port should not be exposed publicly.
 
-### Logging
-Use structured logs and levels such as debug, info, warn and error. Avoid logging credentials and personal data.
-
-**Quick revision:** Unit tests check small units; integration tests check interactions; end-to-end tests check full flows.
+**Quick revision:** Unit tests cover small units; integration tests cover connected parts; end-to-end tests cover complete workflows.
 
 ---
 
-# 18. Deployment and Production
+# 25. Deployment and Production
 
-### Deployment
-**Definition:** Releasing an application to an environment.
+## 25.1 What is deployment?
 
-### Production checklist
-- Use a supported Node.js LTS release.
-- Set environment variables.
-- Secure database credentials.
-- Configure HTTPS.
-- Add health checks and logs.
+**Definition:** Releasing an application to a running environment.
+
+## 25.2 Development vs production
+
+| Development | Production |
+|---|---|
+| Local testing | Real users |
+| Detailed debugging | Safe error messages |
+| Test data | Real persistent data |
+| Local environment file | Managed secrets/configuration |
+| Frequent restarts | Managed process lifecycle |
+
+## 25.3 Production checklist
+
+- Use a supported Node.js LTS version.
+- Set environment variables securely.
+- Configure the database connection.
+- Use HTTPS.
+- Add health checks.
+- Configure logs and monitoring.
 - Handle graceful shutdown.
-- Set request and resource limits.
+- Set request and upload limits.
 - Back up persistent data.
-- Monitor errors and performance.
+- Run tests before release.
 
-### Start script
+## 25.4 Start script
 
 ```json
 {
@@ -1244,18 +2703,24 @@ Use structured logs and levels such as debug, info, warn and error. Avoid loggin
 }
 ```
 
+Run:
+
 ```bash
 npm start
 ```
 
-### Port configuration
+## 25.5 Port configuration
 
 ```js
 const PORT = process.env.PORT || 3000;
 app.listen(PORT);
 ```
 
-### Graceful shutdown
+Hosting platforms often provide the port through an environment variable.
+
+## 25.6 Graceful shutdown
+
+**Definition:** Stopping a service without abruptly abandoning resources.
 
 ```js
 const server = app.listen(PORT);
@@ -1268,351 +2733,616 @@ process.on("SIGTERM", () => {
 });
 ```
 
-A real app should also close database connections and other resources, with a timeout.
+A real application should also close database connections and other resources and use a timeout to prevent indefinite shutdown.
 
-### Reverse proxy
-**Definition:** Server that forwards requests to an application server.
+## 25.7 Reverse proxy
 
-### CI/CD
-**Definition:** Automated build, test and deployment pipeline.
+**Definition:** Server that forwards incoming requests to another server.
 
-### Monitoring
-Monitor latency, error rate, throughput, CPU, memory, event-loop delay and database performance.
+A reverse proxy can handle TLS termination, routing, compression and other edge concerns.
 
-**Quick revision:** Configure secrets externally; use LTS; add monitoring, health checks and graceful shutdown.
+## 25.8 CI/CD
+
+**Definition:** Automated integration, testing and deployment workflow.
+
+A pipeline commonly installs dependencies, runs linting and tests, builds artifacts and deploys approved changes.
+
+## 25.9 Monitoring
+
+Monitor:
+- Request latency.
+- Error rate.
+- Request volume.
+- CPU and memory.
+- Event-loop delay.
+- Database performance.
+- Background job failures.
+
+**Quick revision:** Use LTS Node; configure secrets externally; handle shutdown; monitor errors and performance.
 
 ---
 
-# 19. Advanced Node.js Concepts
+# 26. Advanced Node.js and Backend Concepts
 
-### Worker Threads
+## 26.1 Worker Threads
+
 **Definition:** Threads for CPU-intensive JavaScript work.
 
-```js
-import { Worker } from "node:worker_threads";
+Worker threads allow JavaScript to execute in separate threads and communicate through messages or shared memory. They are generally useful for CPU-heavy tasks, not ordinary asynchronous I/O.
 
-const worker = new Worker(new URL("./worker.js", import.meta.url));
-worker.on("message", result => console.log(result));
-worker.on("error", console.error);
-```
+## 26.2 Child Processes
 
-### Child Processes
-**Definition:** Start and manage another operating-system process.
+**Definition:** Separate operating-system processes started by Node.js.
 
-Common APIs: `spawn`, `exec`, `execFile`, `fork`. Avoid passing untrusted input to shell commands.
+Common APIs:
+- `spawn()`
+- `exec()`
+- `execFile()`
+- `fork()`
 
-### Cluster
-**Definition:** Multiple Node.js processes for multiple CPU cores.
+Avoid passing untrusted input into shell commands.
 
-### Microservices
+## 26.3 Cluster
+
+**Definition:** Multiple Node.js processes that can share server workloads.
+
+Cluster can help use multiple CPU cores. Hosting platforms and process managers may offer other scaling options.
+
+## 26.4 Microservices
+
 **Definition:** Independently deployable services with focused responsibilities.
 
-Benefits include independent deployment and scaling; costs include network failures and distributed-system complexity.
+Benefits:
+- Independent deployment.
+- Independent scaling.
+- Separate ownership.
 
-### WebSockets
+Challenges:
+- Network failures.
+- Distributed data consistency.
+- More complex monitoring.
+- Service-to-service security.
+
+## 26.5 WebSockets
+
 **Definition:** Persistent, two-way client-server connection.
 
-Useful for chat, notifications and collaboration. Libraries include `ws` and Socket.IO.
+WebSockets are useful for chat, live notifications and collaboration. Libraries include `ws` and Socket.IO.
 
-### Caching
+## 26.6 Caching
+
 **Definition:** Temporarily storing reusable data.
 
-Examples: in-memory cache, Redis, HTTP cache and CDN. Define expiry and invalidation rules.
+Cache layers include:
+- In-memory cache.
+- Redis or another distributed cache.
+- HTTP cache.
+- CDN cache.
 
-### Message queue
-**Definition:** System for asynchronous task delivery.
+Define expiration and invalidation rules. Avoid sharing private user-specific data across users.
 
-Useful for emails, reports and background jobs. Design retries, idempotency and dead-letter handling.
+## 26.7 Message queues
 
-### Idempotency
+**Definition:** Systems for asynchronous task delivery.
+
+Queues are useful for email, report generation, image processing and other background tasks. Plan retries, idempotency and dead-letter handling.
+
+## 26.8 Idempotency
+
 **Definition:** Repeating an operation has the same intended effect.
 
-Useful for payment and retryable operations.
+Idempotency is useful for payment and retryable APIs. An idempotency key can help prevent duplicate processing.
 
-### Transactions
-**Definition:** Operations committed or rolled back together.
+## 26.9 Database transactions
 
-Use transactions when related database writes must succeed or fail as a unit.
+**Definition:** Operations committed or rolled back as one unit.
 
-### Connection pooling
+Use transactions when related writes must succeed or fail together.
+
+## 26.10 Connection pooling
+
 **Definition:** Reusing database connections.
 
-Configure pool sizes according to app instances and database limits.
+Pooling reduces repeated connection setup. Configure pool sizes according to the number of application instances and database limits.
 
-### Memory leak
+## 26.11 Memory leaks
+
 **Definition:** Memory retained after it is no longer needed.
 
-Common causes: unremoved listeners, unbounded caches, uncleared timers and long-lived references.
+Common causes:
+- Event listeners not removed.
+- Unbounded caches.
+- Timers not cleared.
+- Long-lived references.
+- Growing arrays or maps.
 
-### Profiling
-Measure CPU, memory and event-loop delay before optimizing.
+## 26.12 Profiling
 
-### Scalability
-- Vertical: increase one machine's resources.
-- Horizontal: add more instances.
+**Definition:** Measuring application resource usage.
+
+Profile CPU, memory and event-loop delay before optimizing. Fix measured bottlenecks rather than guessing.
+
+## 26.13 Scalability
+
+- Vertical scaling: increase resources on one machine.
+- Horizontal scaling: add more application instances.
 - Stateless services are easier to scale horizontally.
+- Shared state may require a database, cache or message broker.
 
-**Quick revision:** Worker threads handle CPU-heavy JavaScript; child processes run separate processes; queues handle background work; profile before optimizing.
+**Quick revision:** Worker threads handle CPU-heavy JavaScript; child processes run separate processes; queues handle background work; measure before optimizing.
 
 ---
 
-# 20. Practical Projects
+# 27. Complete Backend Project Architecture
 
-## Project 1: Notes REST API — Beginner
-Features:
-- Create, read, update and delete notes.
-- Express routes and controllers.
-- MongoDB and Mongoose.
-- Validation and error handling.
-
-Suggested structure:
+## 27.1 Recommended folder structure
 
 ```text
-notes-api/
+backend/
 ├── src/
-│   ├── config/database.js
-│   ├── controllers/noteController.js
-│   ├── models/Note.js
-│   ├── routes/noteRoutes.js
-│   ├── middleware/errorHandler.js
+│   ├── config/
+│   │   └── database.js
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   └── userController.js
+│   ├── middleware/
+│   │   ├── authenticate.js
+│   │   ├── errorHandler.js
+│   │   └── notFound.js
+│   ├── models/
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── userRoutes.js
+│   ├── services/
+│   │   └── userService.js
+│   ├── utils/
+│   │   └── asyncHandler.js
+│   ├── app.js
 │   └── server.js
+├── tests/
 ├── .env
+├── .env.example
 ├── .gitignore
 └── package.json
 ```
 
-## Project 2: User Authentication API — Intermediate
+## 27.2 What is the role of app.js?
+
+`app.js` creates the Express application and registers middleware, routes and error handlers. It normally does not open the network port.
+
+## 27.3 What is the role of server.js?
+
+`server.js` loads configuration, connects to the database and starts listening for HTTP requests.
+
+## 27.4 Why separate app.js and server.js?
+
+It makes the Express application easier to test without opening a real network port. It also separates app configuration from process startup.
+
+## 27.5 Request flow in a structured application
+
+```text
+Request
+  |
+  v
+app.js middleware
+  |
+  v
+Route
+  |
+  v
+Authentication / Validation
+  |
+  v
+Controller
+  |
+  v
+Service (business rules)
+  |
+  v
+Model (database operation)
+  |
+  v
+MongoDB
+  |
+  v
+Controller response
+  |
+  v
+Client
+```
+
+## 27.6 Route example
+
+```js
+import { Router } from "express";
+import { getUsers, createUser } from "../controllers/userController.js";
+
+const router = Router();
+
+router.get("/", getUsers);
+router.post("/", createUser);
+
+export default router;
+```
+
+## 27.7 Controller example
+
+```js
+import User from "../models/User.js";
+
+export async function getUsers(req, res, next) {
+  try {
+    const users = await User.find().select("-passwordHash");
+    res.json(users);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function createUser(req, res, next) {
+  try {
+    const { name, email } = req.body;
+    const user = await User.create({ name, email });
+    res.status(201).json({
+      id: user.id,
+      name: user.name,
+      email: user.email
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+```
+
+This is a teaching example. A real registration controller must validate input, hash passwords and handle duplicate email errors.
+
+## 27.8 Model example
+
+```js
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  email: { type: String, required: true, lowercase: true }
+}, { timestamps: true });
+
+export default mongoose.model("User", userSchema);
+```
+
+## 27.9 Why not put everything in server.js?
+
+A huge server file becomes difficult to read, test and maintain. Separation of concerns makes responsibilities clear and helps teams work on different parts.
+
+---
+
+# 28. Practical Projects
+
+## Project 1: Notes REST API — Beginner
+
+**Goal:** Learn Express routing and MongoDB CRUD.
+
 Features:
-- Register and login.
-- Password hashing.
-- Session or JWT authentication.
-- Protected profile route.
-- Roles and permissions.
-- Logout and token/session lifecycle.
+- Create note.
+- Get all notes.
+- Get one note.
+- Update note.
+- Delete note.
+- Validate title and content.
+- Handle not-found cases.
+
+Suggested stack: Node.js, Express, MongoDB, Mongoose.
+
+## Project 2: User Authentication API — Intermediate
+
+**Goal:** Learn account management and protected routes.
+
+Features:
+- Register.
+- Hash password.
+- Login.
+- Session or JWT.
+- Protected profile.
+- Logout.
+- Role-based permissions.
+- Input validation.
 
 ## Project 3: Task Manager API — Intermediate
+
+**Goal:** Build a complete CRUD backend.
+
 Features:
 - User registration and login.
-- CRUD tasks.
-- Users access only their own tasks.
-- Status and priority filters.
-- Pagination.
-- Validation and tests.
+- Create, update and delete tasks.
+- Each user accesses only their own tasks.
+- Task status and priority.
+- Filtering and pagination.
+- Automated tests.
 
 ## Project 4: E-commerce Backend — Advanced
+
+**Goal:** Learn connected resources and business workflows.
+
 Features:
-- User and admin roles.
+- Users and admin roles.
 - Products and categories.
-- Search and pagination.
+- Search, filter and pagination.
 - Cart and orders.
 - Inventory checks.
-- Payment-provider integration.
+- Payment provider integration.
 - Order status and authorization.
 
-Do not store raw payment-card details yourself; use a compliant payment provider.
+Never store raw payment-card details yourself. Use a suitable payment provider.
 
-## Project 5: Real-time Chat — Advanced
+## Project 5: Real-time Chat Application — Advanced
+
+**Goal:** Learn real-time communication.
+
 Features:
-- Authentication.
+- User authentication.
 - WebSocket connection.
 - One-to-one and group chat.
-- Persistent messages.
+- Message persistence.
 - Online status.
 - Delivery/read status.
 - Room access control.
 
-## Project checklist
-- [ ] Define requirements and data model.
+## Project 6: Job Application Tracker API — Portfolio Project
+
+**Goal:** Build a practical application with users and data filtering.
+
+Features:
+- Register and login.
+- Add job application.
+- Company, role, status and date fields.
+- Update interview status.
+- Search and filter.
+- Dashboard statistics.
+- Private user data.
+- Pagination and validation.
+
+## Project development checklist
+
+- [ ] Define requirements.
+- [ ] Design database collections and fields.
 - [ ] Create Git repository.
-- [ ] Configure environment variables.
-- [ ] Connect database.
+- [ ] Set up Node and Express.
+- [ ] Connect MongoDB.
+- [ ] Create schemas and models.
 - [ ] Build routes and controllers.
 - [ ] Add validation and error handling.
-- [ ] Add authentication/authorization where needed.
+- [ ] Add authentication and authorization.
 - [ ] Test success and failure cases.
 - [ ] Write README and API documentation.
-- [ ] Deploy and verify.
+- [ ] Deploy and verify the live API.
 
 ---
 
-# 21. Node.js Interview Questions
+# 29. Interview Questions and Answers
 
-## Beginner
+## Beginner Questions
 
-**1. What is Node.js?**  
-An open-source, cross-platform JavaScript runtime built on V8.
+### 1. What is Node.js?
+Node.js is an open-source, cross-platform JavaScript runtime built on Google's V8 engine.
 
-**2. Is Node.js single-threaded?**  
-JavaScript callbacks generally run on one main event-loop thread per isolate, while Node.js also uses OS asynchronous I/O and worker threads for selected work.
+### 2. Is Node.js a language?
+No. JavaScript is the language; Node.js is the runtime.
 
-**3. What is V8?**  
-Google's JavaScript engine that compiles and executes JavaScript.
+### 3. What is V8?
+V8 is Google's JavaScript engine that compiles and executes JavaScript.
 
-**4. What is NPM?**  
-The package manager and registry commonly used with Node.js.
+### 4. What is NPM?
+NPM is the package manager and registry commonly used with Node.js.
 
-**5. What is a module?**  
-A reusable unit of code that can export functionality.
+### 5. What is Express.js?
+Express is a minimal web framework for Node.js used to build web applications and APIs.
 
-**6. Node.js vs JavaScript?**  
-JavaScript is a language; Node.js is a runtime for executing it outside the browser.
+### 6. What is MongoDB?
+MongoDB is a document-oriented NoSQL database that stores BSON documents in collections.
 
-**7. What is package.json?**  
-Project metadata, scripts and dependency declarations.
+### 7. What is Mongoose?
+Mongoose is an ODM library that provides schemas and models for MongoDB in Node.js.
 
-**8. What is package-lock.json?**  
-A record of the resolved dependency tree.
+### 8. What is package.json?
+It stores project metadata, scripts and dependency declarations.
 
-**9. What is REPL?**  
-An interactive environment for running JavaScript expressions.
+### 9. What is package-lock.json?
+It records the resolved dependency tree for more reproducible installs.
 
-**10. What is Express?**  
-A minimal web framework for Node.js.
+### 10. What is a module?
+A module is a reusable unit of code that can export functionality.
 
-## Intermediate
+## Intermediate Questions
 
-**11. What is the event loop?**  
-The mechanism that coordinates timers, I/O callbacks and asynchronous work.
+### 11. What is the event loop?
+The event loop coordinates timers, I/O callbacks and other asynchronous work in Node.js.
 
-**12. What is callback hell?**  
-Deeply nested callbacks that are difficult to maintain.
+### 12. Why is Node.js called non-blocking?
+Because asynchronous I/O lets JavaScript continue other work while many I/O operations are pending.
 
-**13. What is a Promise?**  
-An object representing the eventual result of an asynchronous operation.
+### 13. What is middleware?
+Middleware is a function that runs during the Express request-response cycle.
 
-**14. What is async/await?**  
-Syntax for writing Promise-based code clearly.
+### 14. What is routing?
+Routing maps an HTTP method and path to a handler.
 
-**15. What is middleware?**  
-A function that runs during the Express request-response cycle.
+### 15. What is REST API?
+A REST API exposes resources using HTTP methods and resource-oriented URLs.
 
-**16. What is REST?**  
-An architectural style for resource-based APIs using HTTP.
+### 16. What is CRUD?
+CRUD means Create, Read, Update and Delete.
 
-**17. What is CORS?**  
-A browser-enforced mechanism controlling cross-origin access.
+### 17. What is callback hell?
+Deeply nested callbacks that are difficult to read and maintain.
 
-**18. What is JWT?**  
-A compact token format that carries signed claims.
+### 18. What is a Promise?
+A Promise represents the eventual fulfillment or rejection of an asynchronous operation.
 
-**19. Authentication vs authorization?**  
+### 19. What is async/await?
+Syntax for writing Promise-based asynchronous code in a readable way.
+
+### 20. What is CORS?
+A browser-enforced mechanism controlling cross-origin access to resources.
+
+### 21. What is JWT?
+A compact token format carrying signed claims, commonly used in authentication systems.
+
+### 22. Authentication vs authorization?
 Authentication verifies identity; authorization checks permissions.
 
-**20. What is Mongoose?**  
-An ODM that provides schemas and models for MongoDB.
+### 23. What is a MongoDB collection?
+A group of related MongoDB documents.
 
-**21. What is Buffer?**  
-A container for raw binary data.
+### 24. What is a MongoDB document?
+A record containing fields and values, stored as BSON.
 
-**22. What is a Stream?**  
-An API for processing data in chunks.
+### 25. What is a Mongoose schema?
+A definition of document fields, types and validation rules.
 
-**23. What is EventEmitter?**  
-A Node.js class for emitting and listening to named events.
+### 26. What is a Mongoose model?
+An interface used to perform database operations on a collection.
 
-**24. What is Nodemon?**  
-A development tool that restarts Node when watched files change.
+### 27. What is populate()?
+A Mongoose feature that loads documents referenced by another document.
 
-**25. What is dotenv?**  
-A package that loads `.env` values into `process.env`.
+### 28. What is an index?
+A data structure that improves selected query performance.
 
-## Advanced
+### 29. What is aggregation?
+A MongoDB pipeline for filtering, grouping and transforming documents.
 
-**26. process.nextTick vs setImmediate?**  
-`process.nextTick` callbacks run before the event loop continues to the next phase; `setImmediate` schedules work in the check phase.
+### 30. What is dotenv?
+A package that loads environment variables from a `.env` file.
 
-**27. setTimeout vs setInterval?**  
-`setTimeout` runs once after a delay; `setInterval` schedules repeated callbacks.
+## Advanced Questions
 
-**28. What are worker threads?**  
-Threads that can execute JavaScript in parallel, useful for CPU-intensive tasks.
+### 31. Is Node.js single-threaded?
+JavaScript callbacks generally run on one main event-loop thread per isolate, while Node.js also uses operating-system asynchronous I/O and worker threads for selected tasks.
 
-**29. What is clustering?**  
-Running multiple Node.js processes to use multiple CPU cores.
+### 32. What is libuv?
+A library that provides the event loop and asynchronous I/O support used by Node.js.
 
-**30. What is a child process?**  
-A separate operating-system process started by a Node application.
+### 33. process.nextTick vs setImmediate?
+`process.nextTick` callbacks run before the event loop continues to its next phase; `setImmediate` schedules work in the check phase.
 
-**31. What is backpressure?**  
-A flow-control mechanism that prevents a fast producer from overwhelming a slower consumer.
+### 34. What are worker threads?
+Worker threads run JavaScript in separate threads and are useful for CPU-intensive work.
 
-**32. What is a memory leak?**  
-Unintended retention of memory that the application no longer needs.
+### 35. What is clustering?
+Clustering runs multiple Node.js processes so an application can use multiple CPU cores.
 
-**33. What is caching?**  
-Temporarily storing reusable data to reduce repeated work.
+### 36. What is a stream?
+A stream processes data incrementally in chunks.
 
-**34. What is a microservice?**  
-An independently deployable service focused on a business capability.
+### 37. What is backpressure?
+Backpressure prevents a fast data producer from overwhelming a slower consumer.
 
-**35. How do you secure a Node API?**  
-Validate input, hash passwords, enforce authorization, use HTTPS, configure CORS, rate-limit sensitive endpoints and protect secrets.
+### 38. What is a memory leak?
+A memory leak occurs when an application retains memory it no longer needs.
 
-**36. How do you handle Express errors?**  
-Use try/catch or async error propagation and centralized error middleware.
+### 39. What is connection pooling?
+Reusing database connections instead of creating a new connection for every operation.
 
-**37. How do you improve Node performance?**  
-Profile first, avoid blocking the event loop, optimize database queries, stream large data and cache appropriate results.
+### 40. What is a transaction?
+A group of database operations that commit or roll back together.
 
-**38. PUT vs PATCH?**  
+### 41. How do you secure a Node.js API?
+Validate input, hash passwords, enforce authorization, use HTTPS, configure CORS, rate-limit sensitive routes and protect secrets.
+
+### 42. How do you handle errors in Express?
+Use try/catch or async error propagation and a centralized error-handling middleware.
+
+### 43. How do you improve API performance?
+Profile first, optimize database queries, use suitable indexes, avoid blocking the event loop, cache appropriate data and stream large responses.
+
+### 44. PUT vs PATCH?
 PUT generally replaces a resource; PATCH applies a partial update.
 
-**39. SQL vs MongoDB?**  
-SQL databases commonly store relational data in tables; MongoDB stores documents in collections.
+### 45. What is graceful shutdown?
+Stopping an application safely by handling in-flight requests and closing connections and resources.
 
-**40. What is graceful shutdown?**  
-Stopping safely by finishing or rejecting in-flight work and closing connections and resources.
+## MongoDB and Express Scenario Questions
 
-## Scenario-based questions
+### 46. How do you prevent duplicate email registration?
+Normalize the email, validate it, enforce a unique database index and handle duplicate-key errors.
 
-**41. Your API is slow. What do you check?**  
-Logs, metrics, database queries, network latency, event-loop delay, external API calls and CPU/memory. Profile before changing code.
+### 47. How do you protect a user's data?
+Authenticate the request, check resource ownership and permissions on the server, and avoid trusting user IDs supplied by the client.
 
-**42. How do you protect a private route?**  
-Authenticate the request, verify the session/token and check permissions before returning protected data.
+### 48. What happens if MongoDB is disconnected?
+Database operations may fail. Handle connection errors, monitor connection state and avoid reporting successful writes when persistence failed.
 
-**43. How do you prevent duplicate registration?**  
-Normalize email, validate it, enforce a unique database index and handle duplicate-key errors.
+### 49. How do you handle an invalid MongoDB ObjectId?
+Validate the ID format or handle Mongoose cast errors and return a suitable client error or not-found response based on API design.
 
-**44. How do you upload a large file?**  
-Use streaming, enforce size/type limits, validate content and store it in suitable object storage where appropriate.
+### 50. Why separate routes and controllers?
+Routes define endpoint mapping; controllers handle request/response logic. Separation improves readability, testing and maintenance.
 
-**45. How do you run independent asynchronous tasks together?**  
-Use `Promise.all()` when all results are required, or `Promise.allSettled()` when each result should be handled separately.
+### 51. Why use a service layer?
+It keeps business rules separate from HTTP handling and makes them reusable and easier to test.
+
+### 52. How do you handle a large list API?
+Use pagination, filtering, projection, suitable indexes and a maximum page size.
+
+### 53. How do you prevent users from changing another user's record?
+Verify the authenticated user's identity and enforce ownership in the database query or authorization layer.
+
+### 54. What is the difference between 401 and 403?
+401 means valid authentication is missing or not accepted; 403 means the request is understood but access is not permitted.
+
+### 55. How do you test an API?
+Test success cases, validation failures, authentication, authorization, missing records, database errors and response status codes.
 
 ---
 
-# 22. Quick Revision Checklist
+# 30. Final Revision Checklist
+
+## Backend Fundamentals
+- [ ] Client-server architecture
+- [ ] API and endpoint
+- [ ] HTTP request and response
+- [ ] HTTP methods and status codes
+- [ ] JSON and database concepts
 
 ## Node.js Core
-- [ ] Runtime, V8 and libuv
-- [ ] Event loop
+- [ ] Node runtime and V8
+- [ ] libuv and event loop
+- [ ] Blocking and non-blocking I/O
 - [ ] CommonJS and ES Modules
 - [ ] NPM and package files
 - [ ] Core modules
-- [ ] File system
+- [ ] File System
 - [ ] Callbacks, Promises and async/await
 - [ ] Events and timers
 - [ ] Buffers and streams
 - [ ] HTTP server
 
 ## Express.js
-- [ ] Express setup
-- [ ] Routes and Router
+- [ ] App setup
+- [ ] Routing
 - [ ] Params, query and body
-- [ ] Middleware
+- [ ] Express Router
+- [ ] Middleware types
+- [ ] Controllers and services
 - [ ] CRUD APIs
 - [ ] Error handling
-- [ ] CORS and security headers
+- [ ] CORS and Helmet
+- [ ] Request validation
 
 ## MongoDB and Mongoose
 - [ ] Database, collection and document
-- [ ] Connection setup
-- [ ] Schema and model
+- [ ] BSON and ObjectId
+- [ ] MongoDB Atlas and Compass
 - [ ] CRUD operations
-- [ ] Validation and indexes
-- [ ] References and populate
+- [ ] Query operators
+- [ ] Projection, sort and limit
+- [ ] Indexes
 - [ ] Aggregation
+- [ ] Schema and model
+- [ ] Mongoose validation
+- [ ] Embedding and referencing
+- [ ] Populate
+- [ ] Transactions
 
 ## Authentication and Security
 - [ ] Password hashing
@@ -1620,28 +3350,34 @@ Use `Promise.all()` when all results are required, or `Promise.allSettled()` whe
 - [ ] Authentication middleware
 - [ ] Role-based authorization
 - [ ] Cookies and CSRF
-- [ ] Input validation
+- [ ] CORS
 - [ ] Rate limiting
 - [ ] Environment variables
+- [ ] NoSQL injection prevention
 
-## Professional skills
-- [ ] Testing and debugging
+## Professional Skills
+- [ ] Unit and integration testing
+- [ ] Postman and Supertest
+- [ ] Debugging
 - [ ] Git and GitHub
 - [ ] Deployment
 - [ ] Logging and monitoring
 - [ ] Graceful shutdown
-- [ ] Performance basics
-- [ ] Build and deploy at least two APIs
+- [ ] Performance profiling
+- [ ] Build and deploy at least two backend projects
 
 ---
 
-# Official Learning Resources
+# 31. Official Documentation
+
+Use official documentation for accurate, current and version-specific information.
 
 - Node.js API: https://nodejs.org/docs/latest/api/
 - Node.js Learn: https://nodejs.org/en/learn
 - NPM: https://docs.npmjs.com/
 - Express: https://expressjs.com/
 - MongoDB Manual: https://www.mongodb.com/docs/manual/
+- MongoDB Node.js Driver: https://www.mongodb.com/docs/drivers/node/current/
 - Mongoose: https://mongoosejs.com/docs/
 - MDN JavaScript: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
@@ -1649,4 +3385,11 @@ Use `Promise.all()` when all results are required, or `Promise.allSettled()` whe
 
 # Final Note
 
-Use this handbook as a structured revision reference. Practise each code example, build the projects, test failure cases and explain concepts in your own words. For production work, follow official documentation and current security guidance.
+This handbook covers the main theory and practical foundations of Node.js, Express.js, MongoDB and Mongoose. It is a structured learning resource, not a replacement for building applications.
+
+For every major topic:
+1. Explain the concept without reading.
+2. Write a small example from memory.
+3. Test both success and failure cases.
+4. Build the feature into a project.
+5. Read the official documentation when using it in production.
